@@ -62,4 +62,19 @@ function populateTable() {
     return true;
 }
 
+/* Return an associative array of all artwork in the DB, ordered by Name */
+function getArtwork() {
+    $conn = getDBConn();
+
+    $query = $conn->prepare("SELECT * FROM `CS312_2_ARTWORK` ORDER BY NAME");
+
+    // Query failed
+    if (!$query->execute()) { return []; }
+
+    $result = $query->get_result();
+    if ($result->num_rows == 0) { return []; }
+
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
+
 initTable();
