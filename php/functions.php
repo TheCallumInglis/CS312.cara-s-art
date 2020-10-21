@@ -39,3 +39,7 @@ function trimDescription($description, $maxLength) {
 function formatCurrency($value) {
     return "&pound;" . number_format($value, 2);
 }
+
+function validLength($string, $min, $max) {
+    return ($min <= strlen($string) || strlen($string) > $max);
+}

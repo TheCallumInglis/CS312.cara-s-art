@@ -85,7 +85,7 @@ if ($artwork == null) {
                         <div class="input-group-prepend">
                             <span class="input-group-text">+44</span>
                         </div>
-                        <input type="text" class="form-control" id="PHONE_NUMBER" placeholder="Phone Number" required="required" maxlength="15">
+                        <input type="text" class="form-control" id="PHONE_NUMBER" name="PHONE_NUMBER" placeholder="Phone Number" required="required" maxlength="15">
                         <div class="invalid-feedback">
                             Your phone number is required
                         </div>
@@ -102,7 +102,7 @@ if ($artwork == null) {
 
                 <div class="mb-3">
                     <label for="ADDRESS_1">Address</label>
-                    <input type="text" class="form-control" id="ADDRESS_1" placeholder="16 Richmond Street" required="required" maxlength="100">
+                    <input type="text" class="form-control" id="ADDRESS_1" name="ADDRESS_1" placeholder="16 Richmond Street" required="required" maxlength="100">
                     <div class="invalid-feedback">
                         Please enter your shipping address.
                     </div>
@@ -110,13 +110,13 @@ if ($artwork == null) {
 
                 <div class="mb-3">
                     <label for="ADDRESS_2">Address 2 <span class="text-muted">(Optional)</span></label>
-                    <input type="text" class="form-control" id="ADDRESS_2" maxlength="100">
+                    <input type="text" class="form-control" id="ADDRESS_2" name="ADDRESS_2" maxlength="100">
                 </div>
 
                 <div class="row">
                     <div class="col-md-5 mb-3">
                         <label for="ADDRESS_CITY">City</label>
-                        <input type="text" class="form-control" id="ADDRESS_CITY" placeholder="Glasgow" required="required" maxlength="100">
+                        <input type="text" class="form-control" id="ADDRESS_CITY" name="ADDRESS_CITY" placeholder="Glasgow" required="required" maxlength="100">
                         <div class="invalid-feedback">
                             Please provide a valid city.
                         </div>
@@ -124,7 +124,7 @@ if ($artwork == null) {
 
                     <div class="col-md-4 mb-3">
                         <label for="ADDRESS_COUNTRY">Country</label>
-                        <input type="text" class="form-control" id="ADDRESS_COUNTRY" placeholder="United Kingdom" required="required" maxlength="100">
+                        <input type="text" class="form-control" id="ADDRESS_COUNTRY" name="ADDRESS_COUNTRY" placeholder="United Kingdom" required="required" maxlength="100">
                         <div class="invalid-feedback">
                             Please provide a valid country.
                         </div>
@@ -132,7 +132,7 @@ if ($artwork == null) {
 
                     <div class="col-md-3 mb-3">
                         <label for="zip">Postcode</label>
-                        <input type="text" class="form-control" id="zip" placeholder="G1 1XQ" required="required" maxlength="10">
+                        <input type="text" class="form-control" id="ADDRESS_POSTCODE" name="ADDRESS_POSTCODE" placeholder="G1 1XQ" required="required" maxlength="10">
                         <div class="invalid-feedback">
                             Postcode required.
                         </div>

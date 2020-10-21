@@ -36,7 +36,7 @@ function initTable() {
           `F_NAME`              varchar(60)     NOT NULL,
           `S_NAME`              varchar(60)     NOT NULL,
           `PHONE_NUMBER`        varchar(15)     NOT NULL,
-          `EMAIL`               varchar(255)    NOT NULL,
+          `EMAIL`               varchar(320)    NOT NULL,
           `ADDRESS_1`           varchar(100)    NOT NULL,
           `ADDRESS_2`           varchar(100)    NOT NULL,
           `ADDRESS_CITY`        varchar(100)    NOT NULL,
@@ -46,6 +46,8 @@ function initTable() {
         )   
     ");
     if (!$create->execute()) { die("Failed to create CS312_2_ORDER table in database - " . $create->error); }
+
+    $conn->close();
 }
 
 /* Populate tables with dummy data */
@@ -70,10 +72,12 @@ function populateTable() {
         $insert->execute();
 
         if (sizeof($insert->error_list) > 0) {
+            $conn->close();
             return false;
         }
     }
 
+    $conn->close();
     return true;
 }
 
@@ -84,11 +88,12 @@ function getArtwork() {
     $query = $conn->prepare("SELECT * FROM `CS312_2_ARTWORK` ORDER BY NAME");
 
     // Query failed
-    if (!$query->execute()) { return []; }
+    if (!$query->execute()) { $conn->close(); return []; }
 
     $result = $query->get_result();
-    if ($result->num_rows == 0) { return []; }
+    if ($result->num_rows == 0) { $conn->close(); return []; }
 
+    $conn->close();
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
@@ -99,11 +104,12 @@ function getArtworkByID($artwork_id) {
     $query->bind_param("i", $artwork_id);
 
     // Query failed
-    if (!$query->execute()) { return null; }
+    if (!$query->execute()) { $conn->close(); return null; }
 
     $result = $query->get_result();
-    if ($result->num_rows !== 1) { return null; }
+    if ($result->num_rows !== 1) { $conn->close(); return null; }
 
+    $conn->close();
     return $result->fetch_assoc();
 }
 
