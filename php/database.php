@@ -27,10 +27,25 @@ function initTable() {
           `DESCRIPTION`         mediumtext          NOT NULL
         )"
     );
+    if (!$create->execute()) {  die("Failed to create CS312_2_ARTWORK table in database - " . $create->error);  }
 
-    if (!$create->execute()) {
-        die("Failed to create table in database - " . $create->error);
-    }
+    $create = $conn->prepare("
+        CREATE TABLE IF NOT EXISTS `CS312_2_ORDER` (
+          `ORDER_ID`            int             NOT NULL    PRIMARY KEY AUTO_INCREMENT,
+          `ARTWORK_ID`          int             NOT NULL,
+          `F_NAME`              varchar(60)     NOT NULL,
+          `S_NAME`              varchar(60)     NOT NULL,
+          `PHONE_NUMBER`        varchar(15)     NOT NULL,
+          `EMAIL`               varchar(255)    NOT NULL,
+          `ADDRESS_1`           varchar(100)    NOT NULL,
+          `ADDRESS_2`           varchar(100)    NOT NULL,
+          `ADDRESS_CITY`        varchar(100)    NOT NULL,
+          `ADDRESS_COUNTRY`     varchar(100)    NOT NULL,
+          `ADDRESS_POSTCODE`    varchar(100)    NOT NULL,
+          FOREIGN KEY (ARTWORK_ID) REFERENCES CS312_2_ARTWORK(ARTWORK_ID)
+        )   
+    ");
+    if (!$create->execute()) { die("Failed to create CS312_2_ORDER table in database - " . $create->error); }
 }
 
 /* Populate tables with dummy data */
