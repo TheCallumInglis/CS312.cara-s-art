@@ -22,5 +22,9 @@
         <p>Before visiting the gallery, you must first complete the <a href="track-and-trace.php">Track & Trace</a> form.</p>
         <a href="track-and-trace.php"><button>View Form</button></a>
     </div>
+
+    <footer>
+        <p><a href="admin.php">Admin Area</a></p>
+    </footer>
 </body>
 </html>
