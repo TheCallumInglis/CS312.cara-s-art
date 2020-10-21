@@ -65,14 +65,14 @@ if ($artwork == null) {
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label for="F_NAME">First name</label>
-                        <input type="text" class="form-control" id="F_NAME" name="F_NAME" placeholder="John" required="required">
+                        <input type="text" class="form-control" id="F_NAME" name="F_NAME" placeholder="John" required="required" maxlength="60">
                         <div class="invalid-feedback">
                             Valid first name is required.
                         </div>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label for="S_NAME">Last name</label>
-                        <input type="text" class="form-control" id="S_NAME" name="S_NAME" placeholder="Smith" required="">
+                        <input type="text" class="form-control" id="S_NAME" name="S_NAME" placeholder="Smith" required="required" maxlength="60">
                         <div class="invalid-feedback">
                             Valid last name is required.
                         </div>
@@ -85,7 +85,7 @@ if ($artwork == null) {
                         <div class="input-group-prepend">
                             <span class="input-group-text">+44</span>
                         </div>
-                        <input type="text" class="form-control" id="PHONE_NUMBER" placeholder="Phone Number" required="">
+                        <input type="text" class="form-control" id="PHONE_NUMBER" placeholder="Phone Number" required="required" maxlength="15">
                         <div class="invalid-feedback">
                             Your phone number is required
                         </div>
@@ -94,7 +94,7 @@ if ($artwork == null) {
 
                 <div class="mb-3">
                     <label for="EMAIL">Email</label>
-                    <input type="email" class="form-control" id="EMAIL" name="EMAIL" placeholder="hello@caras-artwork.local" required="">
+                    <input type="email" class="form-control" id="EMAIL" name="EMAIL" placeholder="hello@caras-artwork.local" required="required" maxlength="255">
                     <div class="invalid-feedback">
                         Your email address is required
                     </div>
@@ -102,7 +102,7 @@ if ($artwork == null) {
 
                 <div class="mb-3">
                     <label for="ADDRESS_1">Address</label>
-                    <input type="text" class="form-control" id="ADDRESS_1" placeholder="16 Richmond Street" required="">
+                    <input type="text" class="form-control" id="ADDRESS_1" placeholder="16 Richmond Street" required="required" maxlength="100">
                     <div class="invalid-feedback">
                         Please enter your shipping address.
                     </div>
@@ -110,13 +110,13 @@ if ($artwork == null) {
 
                 <div class="mb-3">
                     <label for="ADDRESS_2">Address 2 <span class="text-muted">(Optional)</span></label>
-                    <input type="text" class="form-control" id="ADDRESS_2">
+                    <input type="text" class="form-control" id="ADDRESS_2" maxlength="100">
                 </div>
 
                 <div class="row">
                     <div class="col-md-5 mb-3">
                         <label for="ADDRESS_CITY">City</label>
-                        <input type="text" class="form-control" id="ADDRESS_CITY" placeholder="Glasgow" required="">
+                        <input type="text" class="form-control" id="ADDRESS_CITY" placeholder="Glasgow" required="required" maxlength="100">
                         <div class="invalid-feedback">
                             Please provide a valid city.
                         </div>
@@ -124,7 +124,7 @@ if ($artwork == null) {
 
                     <div class="col-md-4 mb-3">
                         <label for="ADDRESS_COUNTRY">Country</label>
-                        <input type="text" class="form-control" id="ADDRESS_COUNTRY" placeholder="United Kingdom" required="">
+                        <input type="text" class="form-control" id="ADDRESS_COUNTRY" placeholder="United Kingdom" required="required" maxlength="100">
                         <div class="invalid-feedback">
                             Please provide a valid country.
                         </div>
@@ -132,7 +132,7 @@ if ($artwork == null) {
 
                     <div class="col-md-3 mb-3">
                         <label for="zip">Postcode</label>
-                        <input type="text" class="form-control" id="zip" placeholder="G1 1XQ" required="">
+                        <input type="text" class="form-control" id="zip" placeholder="G1 1XQ" required="required" maxlength="10">
                         <div class="invalid-feedback">
                             Postcode required.
                         </div>

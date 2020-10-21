@@ -41,7 +41,7 @@ function initTable() {
           `ADDRESS_2`           varchar(100)    NOT NULL,
           `ADDRESS_CITY`        varchar(100)    NOT NULL,
           `ADDRESS_COUNTRY`     varchar(100)    NOT NULL,
-          `ADDRESS_POSTCODE`    varchar(100)    NOT NULL,
+          `ADDRESS_POSTCODE`    varchar(10)     NOT NULL,
           FOREIGN KEY (ARTWORK_ID) REFERENCES CS312_2_ARTWORK(ARTWORK_ID)
         )   
     ");
