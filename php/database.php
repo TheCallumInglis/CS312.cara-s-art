@@ -77,4 +77,19 @@ function getArtwork() {
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
+function getArtworkByID($artwork_id) {
+    $conn = getDBConn();
+
+    $query = $conn->prepare("SELECT * FROM `CS312_2_ARTWORK` WHERE ARTWORK_ID = ?");
+    $query->bind_param("i", $artwork_id);
+
+    // Query failed
+    if (!$query->execute()) { return null; }
+
+    $result = $query->get_result();
+    if ($result->num_rows !== 1) { return null; }
+
+    return $result->fetch_assoc();
+}
+
 initTable();

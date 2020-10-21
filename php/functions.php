@@ -27,13 +27,15 @@ function trimDescription($description, $maxLength) {
     for ($i = 0; $i <= count($splitWords); $i++) {
 
         if (strlen($render) + strlen($splitWords[$i]) > $maxLength) {
-            return $render . "...";
+            break;
         }
 
         $render .= " " . $splitWords[$i];
     }
+
+    return $render;
 }
 
-function formatCurrent($value) {
+function formatCurrency($value) {
     return "&pound;" . number_format($value, 2);
 }
