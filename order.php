@@ -130,8 +130,9 @@ if ($artwork == null) {
                 <hr class="mb-4">
 
                 <div class="row">
-                    <a href="index.php" class="col-md-3"><button class="btn btn-secondary btn-block" type="button">Cancel</button></a>
-                    <button class="btn btn-primary btn-block col-md-9" type="submit" name="submit">Place Order</button>
+                    <a href="index.php" class="col-md-3"><button class="btn btn-outline-secondary btn-block" type="button">Cancel</button></a>
+                    <a class="col-md-3"><button class="btn btn-secondary btn-block" type="button" onclick="history.back()">Back</button></a>
+                    <button class="btn btn-primary btn-block col-md-6" type="submit" name="submit">Place Order</button>
                 </div>
 
                 <hr class="mb-4">

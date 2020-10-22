@@ -1,7 +1,5 @@
 <?php
     require_once("php/config.php");
-
-
 ?>
 
 <!doctype html>
@@ -16,46 +14,52 @@
 </head>
 
 <body>
-<div>
-    <h1>Art Listings</h1>
-    <p>View & Order our current listings</p>
+<div class="container">
+    <div class="py-5 text-center">
+        <h2>Art Listings</h2>
+        <p>View & Order our current listings</p>
+    </div>
 
-    <?php if (isset($_GET['error'])) { ?>
-        <div class="alert alert-danger" role="alert">
-            Error: Failed to Submit Order (err-<?php echo $_GET['error'];?>)
-        </div>
-    <?php } ?>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <?php if (isset($_GET['error'])) { ?>
+                <div class="alert alert-danger" role="alert">
+                    Error: Could Not Find Listing (err-<?php echo $_GET['error'];?>)
+                </div>
+            <?php } ?>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Date of Completion</th>
-                <th>Width (mm)</th>
-                <th>Height (mm)</th>
-                <th>Price</th>
-                <th>Description</th>
-                <th>Order</th>
-            </tr>
-        </thead>
-        <tbody>
-        <?php
-            foreach (getArtwork() as $artwork) {
-                ?>
-                <tr>
-                    <td class="center"><?php echo $artwork["NAME"]; ?></td>
-                    <td class="center"><?php echo formatDate($artwork["DATE_COMPLETION"]); ?></td>
-                    <td class="center"><?php echo $artwork["WIDTH"]; ?></td>
-                    <td class="center"><?php echo $artwork["HEIGHT"]; ?></td>
-                    <td class="center"><?php echo formatCurrency($artwork["PRICE"]); ?></td>
-                    <td><?php echo trimDescription($artwork["DESCRIPTION"], 125); ?></td>
-                    <td class="center"><a href="order.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>"><button>Order</button></a></td>
-                </tr>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Width (mm)</th>
+                        <th>Height (mm)</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
                 <?php
-            }
-        ?>
-        </tbody>
-    </table>
+                    foreach (getArtwork() as $artwork) {
+                        ?>
+                        <tr>
+                            <td class="center"><?php echo $artwork["NAME"]; ?></td>
+                            <td class="center"><?php echo formatCurrency($artwork["PRICE"]); ?></td>
+                            <td class="center"><?php echo $artwork["WIDTH"]; ?></td>
+                            <td class="center"><?php echo $artwork["HEIGHT"]; ?></td>
+                            <td class="center"><a href="listing-view.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>"><button class="btn btn-outline-info">More</button></a></td>
+                        </tr>
+                        <?php
+                    }
+                ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p><a href="index.php">Home Page</a></p>
+    </footer>
 </div>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
