@@ -130,4 +130,20 @@ function createArtworkOrder($artwork_id, $f_name, $s_name, $phone_number, $email
     return $insert->insert_id;
 }
 
+/* Return an associative array of all artwork orders in the DB, ordered by ID */
+function getArtworkOrders() {
+    $conn = getDBConn();
+
+    $query = $conn->prepare("SELECT * FROM `CS312_2_ORDER` JOIN `CS312_2_ARTWORK` ON CS312_2_ORDER.ARTWORK_ID = CS312_2_ARTWORK.ARTWORK_ID");
+
+    // Query failed
+    if (!$query->execute()) { $conn->close(); return []; }
+
+    $result = $query->get_result();
+    if ($result->num_rows == 0) { $conn->close(); return []; }
+
+    $conn->close();
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
+
 initTable();

@@ -40,6 +40,24 @@ function formatCurrency($value) {
     return "&pound;" . number_format($value, 2);
 }
 
+function formatAddress($artworkOrder) {
+    $fields = ["ADDRESS_1", "ADDRESS_2", "ADDRESS_CITY", "ADDRESS_COUNTRY", "ADDRESS_POSTCODE"];
+
+    $output = "";
+
+    foreach ($fields as $field) {
+        if ($artworkOrder[$field] != "") {
+            if (strlen($output) > 0) {
+                $output .= ", ";
+            }
+
+            $output .= $artworkOrder[$field];
+        }
+    }
+
+    return $output;
+}
+
 function validLength($string, $min, $max) {
     return ($min <= strlen($string) || strlen($string) > $max);
 }
