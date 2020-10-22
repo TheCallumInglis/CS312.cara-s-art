@@ -39,3 +39,78 @@ function trimDescription($description, $maxLength) {
 function formatCurrency($value) {
     return "&pound;" . number_format($value, 2);
 }
+
+function formatAddress($artworkOrder) {
+    $fields = ["ADDRESS_1", "ADDRESS_2", "ADDRESS_CITY", "ADDRESS_COUNTRY", "ADDRESS_POSTCODE"];
+
+    $output = "";
+
+    foreach ($fields as $field) {
+        if ($artworkOrder[$field] != "") {
+            if (strlen($output) > 0) {
+                $output .= ", ";
+            }
+
+            $output .= $artworkOrder[$field];
+        }
+    }
+
+    return $output;
+}
+
+function validLength($string, $min, $max) {
+    return ($min <= strlen($string) || strlen($string) > $max);
+}
+
+function addFormError($field, $error) {
+    global $form_errors;
+    $form_errors[$field] = $error;
+}
+
+function areFormErrors() {
+    global $form_errors;
+    return (sizeof($form_errors) > 0);
+}
+
+function getErrorStatus($field) {
+    global $form_errors;
+    if (isset($form_errors[$field])) {
+        echo $form_errors[$field];
+    }
+}
+
+function formFieldIsError($field) {
+    global $form_errors;
+    return (isset($form_errors[$field]));
+}
+
+/* Used to display non-error fields if form validation partially fails */
+function getValue($field) {
+    global $form_errors;
+    return (isset($form_errors[$field]) || !(isset($_POST[$field])) ? "" : $_POST[$field]);
+}
+
+function validateEmail($email) {
+    return (filter_var($email, FILTER_VALIDATE_EMAIL));
+}
+
+function isLoggedIn() {
+    $return["LOGGED_IN"] = false;
+    $return["MESSAGE"]  = "You must login to continue.";
+    $return["ALERT"] = "alert-info";
+
+    $PASSWORD = "letMEin2020";
+
+    if (!isset($_POST["password"])) {
+        return $return;
+
+    } else if (strcmp($_POST["password"], $PASSWORD) === 0) {
+        $return["LOGGED_IN"] = true;
+
+    } else {
+        $return["MESSAGE"]  = "Incorrect Password";
+        $return["ALERT"] = "alert-danger";
+    }
+
+    return $return;
+}

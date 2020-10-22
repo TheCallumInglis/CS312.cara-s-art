@@ -1,5 +1,6 @@
 <?php
 require_once("php/config.php");
+$isLoggedIn = isLoggedIn();
 ?>
 
 <!doctype html>
@@ -14,9 +15,94 @@ require_once("php/config.php");
 </head>
 
 <body>
-<div>
-    <h1>Admin Area</h1>
-    <p>Coming soon...</p>
+<div class="container">
+    <div class="py-5 text-center">
+        <h2>Admin Centre - Artwork Orders</h2>
+    </div>
+
+    <?php if (!$isLoggedIn["LOGGED_IN"]) { ?>
+        <div class="alert <?php echo $isLoggedIn["ALERT"]; ?>" role="alert"><?php echo $isLoggedIn["MESSAGE"]; ?></div>
+
+        <div class="row">
+            <div class="col-md-12 order-md-1">
+                <form class="needs-validation" method="POST" action="admin.php">
+                    <div class="mb-3">
+                        <label for="password">Password</label>
+                        <input type="text" class="form-control" id="password" name="password" maxlength="100" required="required">
+                    </div>
+
+                    <hr class="mb-4">
+
+                    <div class="row">
+                        <a href="index.php" class="col-md-3"><button class="btn btn-secondary btn-block" type="button">Cancel</button></a>
+                        <button class="btn btn-primary btn-block col-md-9" type="submit" name="submit">Login</button>
+                    </div>
+
+                    <hr class="mb-4">
+                </form>
+            </div>
+        </div>
+
+    <?php } else { ?>
+
+    <table>
+        <thead>
+        <tr>
+            <th colspan="6">Customer</th>
+            <th colspan="7">Artwork</th>
+        </tr>
+        <tr>
+            <th>Order No.</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Phone No.</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Artwork ID</th>
+            <th>Name</th>
+            <th>Date of Completion</th>
+            <th>Width (mm)</th>
+            <th>Height (mm)</th>
+            <th>Price</th>
+            <th>Description</th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php
+        $artworkOrders = getArtworkOrders();
+
+        if (count($artworkOrders) == 0) { ?>
+            <tr><td colspan="13">No Orders Found</td></tr>
+
+        <?php } else {
+            foreach (getArtworkOrders() as $artworkOrder) {
+                ?>
+                <tr>
+                    <td class="center"><?php echo $artworkOrder["ORDER_ID"]; ?></td>
+                    <td class="center"><?php echo $artworkOrder["F_NAME"]; ?></td>
+                    <td class="center"><?php echo $artworkOrder["S_NAME"]; ?></td>
+                    <td class="center"><?php echo $artworkOrder["PHONE_NUMBER"]; ?></td>
+                    <td class="center"><?php echo $artworkOrder["EMAIL"]; ?></td>
+                    <td class="center"><?php echo formatAddress($artworkOrder); ?></td>
+                    <td class="center"><?php echo $artworkOrder["ARTWORK_ID"]; ?></td>
+                    <td class="center"><?php echo $artworkOrder["NAME"]; ?></td>
+                    <td class="center"><?php echo formatDate($artworkOrder["DATE_COMPLETION"]); ?></td>
+                    <td class="center"><?php echo $artworkOrder["WIDTH"]; ?></td>
+                    <td class="center"><?php echo $artworkOrder["HEIGHT"]; ?></td>
+                    <td class="center"><?php echo formatCurrency($artworkOrder["PRICE"]); ?></td>
+                    <td><?php echo trimDescription($artworkOrder["DESCRIPTION"], 125); ?></td>
+                </tr>
+                <?php
+            }
+        }
+        ?>
+        </tbody>
+    </table>
+    <?php } ?>
+
+    <footer>
+        <p><a href="index.php">Homepage</a></p>
+    </footer>
 </div>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>

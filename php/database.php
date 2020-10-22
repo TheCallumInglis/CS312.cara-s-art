@@ -27,10 +27,27 @@ function initTable() {
           `DESCRIPTION`         mediumtext          NOT NULL
         )"
     );
+    if (!$create->execute()) {  die("Failed to create CS312_2_ARTWORK table in database - " . $create->error);  }
 
-    if (!$create->execute()) {
-        die("Failed to create table in database - " . $create->error);
-    }
+    $create = $conn->prepare("
+        CREATE TABLE IF NOT EXISTS `CS312_2_ORDER` (
+          `ORDER_ID`            int             NOT NULL    PRIMARY KEY AUTO_INCREMENT,
+          `ARTWORK_ID`          int             NOT NULL,
+          `F_NAME`              varchar(60)     NOT NULL,
+          `S_NAME`              varchar(60)     NOT NULL,
+          `PHONE_NUMBER`        varchar(15)     NOT NULL,
+          `EMAIL`               varchar(320)    NOT NULL,
+          `ADDRESS_1`           varchar(100)    NOT NULL,
+          `ADDRESS_2`           varchar(100)    NOT NULL,
+          `ADDRESS_CITY`        varchar(100)    NOT NULL,
+          `ADDRESS_COUNTRY`     varchar(100)    NOT NULL,
+          `ADDRESS_POSTCODE`    varchar(10)     NOT NULL,
+          FOREIGN KEY (ARTWORK_ID) REFERENCES CS312_2_ARTWORK(ARTWORK_ID)
+        )   
+    ");
+    if (!$create->execute()) { die("Failed to create CS312_2_ORDER table in database - " . $create->error); }
+
+    $conn->close();
 }
 
 /* Populate tables with dummy data */
@@ -55,10 +72,12 @@ function populateTable() {
         $insert->execute();
 
         if (sizeof($insert->error_list) > 0) {
+            $conn->close();
             return false;
         }
     }
 
+    $conn->close();
     return true;
 }
 
@@ -69,11 +88,12 @@ function getArtwork() {
     $query = $conn->prepare("SELECT * FROM `CS312_2_ARTWORK` ORDER BY NAME");
 
     // Query failed
-    if (!$query->execute()) { return []; }
+    if (!$query->execute()) { $conn->close(); return []; }
 
     $result = $query->get_result();
-    if ($result->num_rows == 0) { return []; }
+    if ($result->num_rows == 0) { $conn->close(); return []; }
 
+    $conn->close();
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
@@ -84,12 +104,46 @@ function getArtworkByID($artwork_id) {
     $query->bind_param("i", $artwork_id);
 
     // Query failed
-    if (!$query->execute()) { return null; }
+    if (!$query->execute()) { $conn->close(); return null; }
 
     $result = $query->get_result();
-    if ($result->num_rows !== 1) { return null; }
+    if ($result->num_rows !== 1) { $conn->close(); return null; }
 
+    $conn->close();
     return $result->fetch_assoc();
+}
+
+/* Create an artwork order & save to DB. Return false on error, otherwise Order No */
+function createArtworkOrder($artwork_id, $f_name, $s_name, $phone_number, $email, $address_1, $address_2, $address_city, $address_country, $address_postcode) {
+    $conn = getDBConn();
+
+    $insert = $conn->prepare("INSERT INTO `CS312_2_ORDER` (ARTWORK_ID, F_NAME, S_NAME, PHONE_NUMBER, EMAIL, ADDRESS_1, ADDRESS_2, ADDRESS_CITY, ADDRESS_COUNTRY, ADDRESS_POSTCODE) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+
+    $insert->bind_param("isssssssss", $artwork_id, $f_name, $s_name, $phone_number, $email, $address_1, $address_2, $address_city, $address_country, $address_postcode);
+
+    if (!$insert->execute()) {
+        $conn->close();
+        return false;
+    }
+
+    $conn->close();
+    return $insert->insert_id;
+}
+
+/* Return an associative array of all artwork orders in the DB, ordered by ID */
+function getArtworkOrders() {
+    $conn = getDBConn();
+
+    $query = $conn->prepare("SELECT * FROM `CS312_2_ORDER` JOIN `CS312_2_ARTWORK` ON CS312_2_ORDER.ARTWORK_ID = CS312_2_ARTWORK.ARTWORK_ID");
+
+    // Query failed
+    if (!$query->execute()) { $conn->close(); return []; }
+
+    $result = $query->get_result();
+    if ($result->num_rows == 0) { $conn->close(); return []; }
+
+    $conn->close();
+    return $result->fetch_all(MYSQLI_ASSOC);
 }
 
 initTable();
