@@ -113,4 +113,21 @@ function getArtworkByID($artwork_id) {
     return $result->fetch_assoc();
 }
 
+/* Create an artwork order & save to DB. Return false on error, otherwise Order No */
+function createArtworkOrder($artwork_id, $f_name, $s_name, $phone_number, $email, $address_1, $address_2, $address_city, $address_country, $address_postcode) {
+    $conn = getDBConn();
+
+    $insert = $conn->prepare("INSERT INTO `CS312_2_ORDER` (ARTWORK_ID, F_NAME, S_NAME, PHONE_NUMBER, EMAIL, ADDRESS_1, ADDRESS_2, ADDRESS_CITY, ADDRESS_COUNTRY, ADDRESS_POSTCODE) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+
+    $insert->bind_param("isssssssss", $artwork_id, $f_name, $s_name, $phone_number, $email, $address_1, $address_2, $address_city, $address_country, $address_postcode);
+
+    if (!$insert->execute()) {
+        $conn->close();
+        return false;
+    }
+
+    $conn->close();
+    return $insert->insert_id;
+}
+
 initTable();

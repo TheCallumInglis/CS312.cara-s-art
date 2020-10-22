@@ -43,3 +43,35 @@ function formatCurrency($value) {
 function validLength($string, $min, $max) {
     return ($min <= strlen($string) || strlen($string) > $max);
 }
+
+function addFormError($field, $error) {
+    global $form_errors;
+    $form_errors[$field] = $error;
+}
+
+function areFormErrors() {
+    global $form_errors;
+    return (sizeof($form_errors) > 0);
+}
+
+function getErrorStatus($field) {
+    global $form_errors;
+    if (isset($form_errors[$field])) {
+        echo $form_errors[$field];
+    }
+}
+
+function formFieldIsError($field) {
+    global $form_errors;
+    return (isset($form_errors[$field]));
+}
+
+/* Used to display non-error fields if form validation partially fails */
+function getValue($field) {
+    global $form_errors;
+    return (isset($form_errors[$field]) || !(isset($_POST[$field])) ? "" : $_POST[$field]);
+}
+
+function validateEmail($email) {
+    return (filter_var($email, FILTER_VALIDATE_EMAIL));
+}
