@@ -1,5 +1,6 @@
 <?php
 require_once("php/config.php");
+$isLoggedIn = isLoggedIn();
 ?>
 
 <!doctype html>
@@ -14,8 +15,35 @@ require_once("php/config.php");
 </head>
 
 <body>
-<div>
-    <h1>Admin Area</h1>
+<div class="container">
+    <div class="py-5 text-center">
+        <h2>Admin Centre - Artwork Orders</h2>
+    </div>
+
+    <?php if (!$isLoggedIn["LOGGED_IN"]) { ?>
+        <div class="alert <?php echo $isLoggedIn["ALERT"]; ?>" role="alert"><?php echo $isLoggedIn["MESSAGE"]; ?></div>
+
+        <div class="row">
+            <div class="col-md-12 order-md-1">
+                <form class="needs-validation" method="POST" action="admin.php">
+                    <div class="mb-3">
+                        <label for="password">Password</label>
+                        <input type="text" class="form-control" id="password" name="password" maxlength="100" required="required">
+                    </div>
+
+                    <hr class="mb-4">
+
+                    <div class="row">
+                        <a href="index.php" class="col-md-3"><button class="btn btn-secondary btn-block" type="button">Cancel</button></a>
+                        <button class="btn btn-primary btn-block col-md-9" type="submit" name="submit">Login</button>
+                    </div>
+
+                    <hr class="mb-4">
+                </form>
+            </div>
+        </div>
+
+    <?php } else { ?>
 
     <table>
         <thead>
@@ -43,12 +71,10 @@ require_once("php/config.php");
         <?php
         $artworkOrders = getArtworkOrders();
 
-        if (count($artworkOrders) == 0) {
-            ?>
-            <tr><td colspan="7">No Orders Found</td></tr>
-            <?php
+        if (count($artworkOrders) == 0) { ?>
+            <tr><td colspan="13">No Orders Found</td></tr>
 
-        } else {
+        <?php } else {
             foreach (getArtworkOrders() as $artworkOrder) {
                 ?>
                 <tr>
@@ -72,6 +98,11 @@ require_once("php/config.php");
         ?>
         </tbody>
     </table>
+    <?php } ?>
+
+    <footer>
+        <p><a href="index.php">Homepage</a></p>
+    </footer>
 </div>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>

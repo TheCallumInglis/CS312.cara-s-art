@@ -93,3 +93,24 @@ function getValue($field) {
 function validateEmail($email) {
     return (filter_var($email, FILTER_VALIDATE_EMAIL));
 }
+
+function isLoggedIn() {
+    $return["LOGGED_IN"] = false;
+    $return["MESSAGE"]  = "You must login to continue.";
+    $return["ALERT"] = "alert-info";
+
+    $PASSWORD = "letMEin2020";
+
+    if (!isset($_POST["password"])) {
+        return $return;
+
+    } else if (strcmp($_POST["password"], $PASSWORD) === 0) {
+        $return["LOGGED_IN"] = true;
+
+    } else {
+        $return["MESSAGE"]  = "Incorrect Password";
+        $return["ALERT"] = "alert-danger";
+    }
+
+    return $return;
+}
