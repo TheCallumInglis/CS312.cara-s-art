@@ -16,6 +16,7 @@ $form_errors = [];
 </head>
 
 <body>
+<?php include("header.php"); ?>
 <div class="container">
     <div class="py-5 text-center">
         <h2>Track & Trace</h2>
