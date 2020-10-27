@@ -17,6 +17,7 @@ if (!isset($alert)) {
 </head>
 
 <body>
+<?php include("header.php"); ?>
 <div class="container">
     <div class="py-5 text-center">
         <h2>Order Artwork</h2>
