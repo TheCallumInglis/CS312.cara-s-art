@@ -28,6 +28,7 @@ if ($artwork == null) {
 </head>
 
 <body>
+<?php include("header.php"); ?>
 <div class="container">
     <div class="py-5 text-center">
         <h2>Order Artwork</h2>
@@ -105,6 +106,7 @@ if ($artwork == null) {
                 <div class="mb-3">
                     <label for="ADDRESS_2">Address 2 <span class="text-muted">(Optional)</span></label>
                     <input type="text" class="form-control" id="ADDRESS_2" name="ADDRESS_2" maxlength="100" value="<?php echo getValue("ADDRESS_2"); ?>">
+                    <div class="invalid-feedback"><?php getErrorStatus("ADDRESS_2"); ?></div>
                 </div>
 
                 <div class="row">
@@ -130,8 +132,9 @@ if ($artwork == null) {
                 <hr class="mb-4">
 
                 <div class="row">
-                    <a href="index.php" class="col-md-3"><button class="btn btn-secondary btn-block" type="button">Cancel</button></a>
-                    <button class="btn btn-primary btn-block col-md-9" type="submit" name="submit">Place Order</button>
+                    <a href="index.php" class="col-md-3"><button class="btn btn-outline-secondary btn-block" type="button">Cancel</button></a>
+                    <a class="col-md-3"><button class="btn btn-secondary btn-block" type="button" onclick="history.back()">Back</button></a>
+                    <button class="btn btn-primary btn-block col-md-6" type="submit" name="submit">Place Order</button>
                 </div>
 
                 <hr class="mb-4">

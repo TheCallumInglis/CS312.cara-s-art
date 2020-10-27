@@ -5,6 +5,11 @@ function formatDate($date) {
     return date("d/m/Y", strtotime($date));
 }
 
+/* Return a given date in the format Hour:Minute */
+function formatTime($date) {
+    return date("H:i", strtotime($date));
+}
+
 /**
  * Trim an artwork description down to a reasonable length
  *
@@ -113,4 +118,19 @@ function isLoggedIn() {
     }
 
     return $return;
+}
+
+function validateFormFields($fields) {
+    foreach ($fields as $field) {
+        // Required
+        if ((isset($field["REQUIRED"]) && $field["REQUIRED"]) &&
+            (!isset($_POST[$field["NAME"]]) || strlen($_POST[$field['NAME']]) === 0)) {
+            addFormError($field["NAME"], $field["ERROR_MISSING"]);
+
+        // Length Check
+        } else if (!validLength($_POST[$field["NAME"]], $field["MIN"], $field["MAX"])) {
+            addFormError($field["NAME"], "Invalid Field Length. Got " . strlen($_POST[$field["NAME"]]) .
+                "; Expected >= " . $field["MIN"] . " and <= " . $field["MAX"]);
+        }
+    }
 }
