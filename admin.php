@@ -76,7 +76,7 @@ $isLoggedIn = isLoggedIn();
             <tr><td colspan="13">No Orders Found</td></tr>
 
         <?php } else {
-            foreach (getArtworkOrders() as $artworkOrder) {
+            foreach ($artworkOrders as $artworkOrder) {
                 ?>
                 <tr>
                     <td class="center"><?php echo $artworkOrder["ORDER_ID"]; ?></td>
@@ -92,6 +92,49 @@ $isLoggedIn = isLoggedIn();
                     <td class="center"><?php echo $artworkOrder["HEIGHT"]; ?></td>
                     <td class="center"><?php echo formatCurrency($artworkOrder["PRICE"]); ?></td>
                     <td><?php echo trimDescription($artworkOrder["DESCRIPTION"], 125); ?></td>
+                </tr>
+                <?php
+            }
+        }
+        ?>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <div class="py-5 text-center">
+        <h2>Test & Protect</h2>
+    </div>
+    <table>
+        <thead class="center">
+            <tr>
+                <th>Record ID</th>
+                <th>Created</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Phone No.</th>
+                <th>Address</th>
+                <th>Visit Date & Time</th>
+            </tr>
+        </thead>
+        <tbody>
+        <?php
+        $contacts = getTrackAndTrace();
+
+        if (count($contacts) == 0) { ?>
+            <tr><td colspan="6">No Contacts Found</td></tr>
+
+        <?php } else {
+            foreach ($contacts as $contact) {
+                ?>
+                <tr>
+                    <td class="center"><?php echo $contact["PROTECT_ID"]; ?></td>
+                    <td class="center"><?php echo $contact["CREATED"]; ?></td>
+                    <td class="center"><?php echo $contact["F_NAME"]; ?></td>
+                    <td class="center"><?php echo $contact["S_NAME"]; ?></td>
+                    <td class="center"><?php echo $contact["PHONE_NUMBER"]; ?></td>
+                    <td class="center"><?php echo formatAddress($contact); ?></td>
+                    <td class="center"><?php echo formatDate($contact["VISIT_DATE"]) . " " . formatTime($contact["VISIT_TIME"]); ?></td>
                 </tr>
                 <?php
             }

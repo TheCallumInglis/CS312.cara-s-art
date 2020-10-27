@@ -18,18 +18,7 @@ $fields = [
 
 if (isset($_POST['submit'])) {
     // For each field, run it's validation
-    foreach ($fields as $field) {
-        // Required
-        if ((isset($field["REQUIRED"]) && $field["REQUIRED"]) &&
-            (!isset($_POST[$field["NAME"]]) || strlen($_POST[$field['NAME']]) === 0)) {
-                addFormError($field["NAME"], $field["ERROR_MISSING"]);
-
-        // Length Check
-        } else if (!validLength($_POST[$field["NAME"]], $field["MIN"], $field["MAX"])) {
-            addFormError($field["NAME"], "Invalid Field Length. Got " . strlen($_POST[$field["NAME"]]) .
-                "; Expected >= " . $field["MIN"] . " and <= " . $field["MAX"]);
-        }
-    }
+    validateFormFields($fields);
 
     // Validate Email, don't bother validating if there has been a previous error
     if (!formFieldIsError("EMAIL") && !validateEmail($_POST['EMAIL'])) {

@@ -106,6 +106,7 @@ if ($artwork == null) {
                 <div class="mb-3">
                     <label for="ADDRESS_2">Address 2 <span class="text-muted">(Optional)</span></label>
                     <input type="text" class="form-control" id="ADDRESS_2" name="ADDRESS_2" maxlength="100" value="<?php echo getValue("ADDRESS_2"); ?>">
+                    <div class="invalid-feedback"><?php getErrorStatus("ADDRESS_2"); ?></div>
                 </div>
 
                 <div class="row">

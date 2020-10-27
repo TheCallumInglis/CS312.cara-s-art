@@ -47,6 +47,24 @@ function initTable() {
     ");
     if (!$create->execute()) { die("Failed to create CS312_2_ORDER table in database - " . $create->error); }
 
+    $create = $conn->prepare("
+        CREATE TABLE IF NOT EXISTS `CS312_2_PROTECT` ( 
+            `PROTECT_ID`        INT             NOT NULL    PRIMARY KEY AUTO_INCREMENT, 
+            `CREATED`           DATETIME        NOT NULL, 
+            `F_NAME`            VARCHAR(60)     NOT NULL, 
+            `S_NAME`            VARCHAR(60)     NOT NULL, 
+            `PHONE_NUMBER`      VARCHAR(15)     NOT NULL, 
+            `ADDRESS_1`         VARCHAR(100)    NOT NULL, 
+            `ADDRESS_2`         VARCHAR(100)    NOT NULL, 
+            `ADDRESS_CITY`      VARCHAR(100)    NOT NULL, 
+            `ADDRESS_COUNTRY`   VARCHAR(100)    NOT NULL, 
+            `ADDRESS_POSTCODE`  VARCHAR(100)    NOT NULL, 
+            `VISIT_DATE`        DATE            NOT NULL, 
+            `VISIT_TIME`        TIME            NOT NULL
+        )
+    ");
+    if (!$create->execute()) { die("Failed to create CS312_2_PROTECT table in database - " . $create->error); }
+
     $conn->close();
 }
 
@@ -143,6 +161,43 @@ function getArtworkOrders() {
     $conn = getDBConn();
 
     $query = $conn->prepare("SELECT * FROM `CS312_2_ORDER` JOIN `CS312_2_ARTWORK` ON CS312_2_ORDER.ARTWORK_ID = CS312_2_ARTWORK.ARTWORK_ID");
+
+    // Query failed
+    if (!$query->execute()) { $conn->close(); return []; }
+
+    $result = $query->get_result();
+    if ($result->num_rows == 0) { $conn->close(); return []; }
+
+    $conn->close();
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
+
+/* Save Test & Protect details to DB. Return false on error, otherwise record ID */
+function saveTrackAndTrace($f_name, $s_name, $phone_number, $address_1, $address_2, $address_city, $address_country, $address_postcode, $visit_date, $visit_time) {
+    $time_now   = date("Y-m-d H:i:s");
+    $visit_date = date("Y-m-d", strtotime($visit_date));
+    $visit_time = date("H:i:s", strtotime($visit_time));
+
+    $conn = getDBConn();
+
+    $insert = $conn->prepare("INSERT INTO `CS312_2_PROTECT` (CREATED, F_NAME, S_NAME, PHONE_NUMBER, ADDRESS_1, ADDRESS_2, ADDRESS_CITY, ADDRESS_COUNTRY, ADDRESS_POSTCODE, VISIT_DATE, VISIT_TIME) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+
+    $insert->bind_param("sssssssssss", $time_now, $f_name, $s_name, $phone_number, $address_1, $address_2, $address_city, $address_country, $address_postcode, $visit_date, $visit_time);
+
+    if (!$insert->execute()) {
+        $conn->close();
+        return false;
+    }
+
+    $conn->close();
+    return $insert->insert_id;
+}
+
+/* Return an associative array of all track & Trace contacts in the DB, ordered by ID */
+function getTrackAndTrace() {
+    $conn = getDBConn();
+
+    $query = $conn->prepare("SELECT * FROM `CS312_2_PROTECT`");
 
     // Query failed
     if (!$query->execute()) { $conn->close(); return []; }

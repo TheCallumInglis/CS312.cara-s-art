@@ -1,5 +1,6 @@
 <?php
 require_once("php/config.php");
+require_once("apps/track-and-trace-create.php");
 
 $form_errors = [];
 ?>
@@ -57,12 +58,6 @@ $form_errors = [];
                 </div>
 
                 <div class="mb-3">
-                    <label for="EMAIL">Email</label>
-                    <input type="email" class="form-control" id="EMAIL" name="EMAIL" placeholder="hello@caras-artwork.local" required="required" maxlength="255" value="<?php echo getValue("EMAIL"); ?>">
-                    <div class="invalid-feedback"><?php getErrorStatus("EMAIL"); ?></div>
-                </div>
-
-                <div class="mb-3">
                     <label for="ADDRESS_1">Address</label>
                     <input type="text" class="form-control" id="ADDRESS_1" name="ADDRESS_1" placeholder="16 Richmond Street" required="required" maxlength="100" value="<?php echo getValue("ADDRESS_1"); ?>">
                     <div class="invalid-feedback"><?php getErrorStatus("ADDRESS_1"); ?></div>
@@ -96,11 +91,13 @@ $form_errors = [];
                 <div class="row">
                     <div class="col-md-3 mb-3">
                         <label for="VISIT_DATE">Date of Visit</label>
-                        <input type="date" class="form-control" id="VISIT_DATE" name="VISIT_DATE" min="<?php echo date("Y-m-d"); ?>" required="required">
+                        <input type="date" class="form-control" id="VISIT_DATE" name="VISIT_DATE" min="<?php echo date("Y-m-d"); ?>" required="required" value="<?php echo getValue("VISIT_DATE"); ?>">
+                        <div class="invalid-feedback"><?php getErrorStatus("VISIT_DATE"); ?></div>
                     </div>
                     <div class="col-md-2 mb-6">
                         <label for="VISIT_TIME">Time of Visit</label>
-                        <input type="time" class="form-control" id="VISIT_TIME" name="VISIT_TIME" required="required">
+                        <input type="time" class="form-control" id="VISIT_TIME" name="VISIT_TIME" required="required" value="<?php echo getValue("VISIT_TIME"); ?>">
+                        <div class="invalid-feedback"><?php getErrorStatus("VISIT_TIME"); ?></div>
                     </div>
                 </div>
 
