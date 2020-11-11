@@ -24,7 +24,10 @@ function initTable() {
           `WIDTH`               double              NOT NULL comment 'mm',
           `HEIGHT`              double              NOT NULL comment 'mm',
           `PRICE`               double              NOT NULL comment '£',
-          `DESCRIPTION`         mediumtext          NOT NULL
+          `DESCRIPTION`         mediumtext          NOT NULL,
+          `IMAGE_TYPE`          VARCHAR(30)         NOT NULL,
+          `IMAGE`               LONGBLOB            NULL,
+          `IMAGE_SOURCE`        VARCHAR(1000)       NULL
         )"
     );
     if (!$create->execute()) {  die("Failed to create CS312_2_ARTWORK table in database - " . $create->error);  }
@@ -170,6 +173,21 @@ function getArtworkOrders() {
 
     $conn->close();
     return $result->fetch_all(MYSQLI_ASSOC);
+}
+
+function createArtwork($name, $date_completed, $width, $height, $price, $description, $image_type, $image, $image_source) {
+    $conn = getDBConn();
+
+    $sql = $conn->prepare("INSERT INTO CS312_2_ARTWORK (NAME, DATE_COMPLETION, WIDTH, HEIGHT, PRICE, DESCRIPTION, IMAGE_TYPE, IMAGE, IMAGE_SOURCE) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $sql->bind_param("sssssssss", $name, $date_completed, $width, $height, $price, $description, $image_type, $image, $image_source);
+
+    if (!$sql->execute()) {
+        $conn->close();
+        return false;
+    }
+
+    $conn->close();
+    return $sql->insert_id;
 }
 
 /* Save Test & Protect details to DB. Return false on error, otherwise record ID */

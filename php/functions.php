@@ -99,6 +99,7 @@ function validateEmail($email) {
     return (filter_var($email, FILTER_VALIDATE_EMAIL));
 }
 
+// @TODO Implement session
 function isLoggedIn() {
     $return["LOGGED_IN"] = false;
     $return["MESSAGE"]  = "You must login to continue.";
@@ -133,4 +134,21 @@ function validateFormFields($fields) {
                 "; Expected >= " . $field["MIN"] . " and <= " . $field["MAX"]);
         }
     }
+}
+
+function artworkHasImage($artwork) {
+    return (key_exists("IMAGE", $artwork) && $artwork["IMAGE"] != NULL && $artwork["IMAGE"] != "");
+}
+
+function processImage($IMAGE) {
+    $tmpName  = $IMAGE['tmp_name'];
+
+    $fp = fopen($tmpName, 'r');
+    $content = fread($fp, filesize($tmpName));
+    fclose($fp);
+
+    return [
+        'mime' => getimageSize($tmpName)['mime'],
+        'content' => $content
+    ];
 }

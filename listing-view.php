@@ -32,6 +32,17 @@ if ($artwork == null) {
         <p>View & Order our current listings</p>
     </div>
 
+    <!-- Artwork Image -->
+    <div class="row mb-3">
+        <div class="col-12 themed-grid-col center">
+            <?php if (artworkHasImage($artwork)) { ?>
+                <img class="img-fluid img-40v" src="apps/get-image.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>" alt="<?php echo $artwork["NAME"]; ?>">
+            <?php } else { ?>
+                <img class="img-fluid img-40v" src="https://via.placeholder.com/1920x1080.png?text=Image+Not+Found" alt="Image could not be found">
+            <?php } ?>
+        </div>
+    </div>
+
     <hr class="mb-4">
 
     <div class="row">
