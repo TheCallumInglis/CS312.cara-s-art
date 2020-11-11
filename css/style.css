@@ -10,3 +10,6 @@ th {
 div.invalid-feedback{
     display: block;
 }
+.img-40v {
+    height: 40vh;
+}

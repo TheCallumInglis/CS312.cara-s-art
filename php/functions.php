@@ -99,27 +99,6 @@ function validateEmail($email) {
     return (filter_var($email, FILTER_VALIDATE_EMAIL));
 }
 
-function isLoggedIn() {
-    $return["LOGGED_IN"] = false;
-    $return["MESSAGE"]  = "You must login to continue.";
-    $return["ALERT"] = "alert-info";
-
-    $PASSWORD = "letMEin2020";
-
-    if (!isset($_POST["password"])) {
-        return $return;
-
-    } else if (strcmp($_POST["password"], $PASSWORD) === 0) {
-        $return["LOGGED_IN"] = true;
-
-    } else {
-        $return["MESSAGE"]  = "Incorrect Password";
-        $return["ALERT"] = "alert-danger";
-    }
-
-    return $return;
-}
-
 function validateFormFields($fields) {
     foreach ($fields as $field) {
         // Required
@@ -133,4 +112,21 @@ function validateFormFields($fields) {
                 "; Expected >= " . $field["MIN"] . " and <= " . $field["MAX"]);
         }
     }
+}
+
+function artworkHasImage($artwork) {
+    return (key_exists("IMAGE", $artwork) && $artwork["IMAGE"] != NULL && $artwork["IMAGE"] != "");
+}
+
+function processImage($IMAGE) {
+    $tmpName  = $IMAGE['tmp_name'];
+
+    $fp = fopen($tmpName, 'r');
+    $content = fread($fp, filesize($tmpName));
+    fclose($fp);
+
+    return [
+        'mime' => getimageSize($tmpName)['mime'],
+        'content' => $content
+    ];
 }
