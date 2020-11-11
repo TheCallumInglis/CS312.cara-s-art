@@ -1,12 +1,7 @@
 <?php
 require_once("php/config.php");
-$isLoggedIn = isLoggedIn();
 
-// @TODO
-//if (!$isLoggedIn["LOGGED_IN"]) {
-//    header("Location: admin.php");
-//    exit();
-//}
+verifyLogin("You must login to view this page. You will be redirected after a successful login.", "admin-artwork-add.php");
 ?>
 
 <!doctype html>

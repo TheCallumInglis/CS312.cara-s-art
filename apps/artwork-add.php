@@ -1,7 +1,8 @@
 <?php
 
 require_once("../php/config.php");
-//$isLoggedIn = isLoggedIn();
+
+verifyLogin("You must login to view this page. You will be redirected after a successful login.", "admin-artwork-add.php");
 
 // @TODO Validation
 

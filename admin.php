@@ -1,6 +1,10 @@
 <?php
 require_once("php/config.php");
-$isLoggedIn = isLoggedIn();
+
+if (isset($_GET['logout'])) { logout(); }
+
+$loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginStatus();
+
 ?>
 
 <!doctype html>
@@ -21,15 +25,15 @@ $isLoggedIn = isLoggedIn();
         <h2>Admin Centre - Artwork Orders</h2>
     </div>
 
-    <?php if (!$isLoggedIn["LOGGED_IN"]) { ?>
-        <div class="alert <?php echo $isLoggedIn["ALERT"]; ?>" role="alert"><?php echo $isLoggedIn["MESSAGE"]; ?></div>
+    <?php if (!isloggedIn()) { ?>
+        <div class="alert <?php echo $loginStatus["ALERT"]; ?>" role="alert"><?php echo $loginStatus["MESSAGE"]; ?></div>
 
         <div class="row">
             <div class="col-md-12 order-md-1">
                 <form class="needs-validation" method="POST" action="admin.php">
                     <div class="mb-3">
-                        <label for="password">Password</label>
-                        <input type="text" class="form-control" id="password" name="password" maxlength="100" required="required">
+                        <label for="PASSWORD">Password</label>
+                        <input type="password" class="form-control" id="PASSWORD" name="PASSWORD" maxlength="100" required="required">
                     </div>
 
                     <hr class="mb-4">
