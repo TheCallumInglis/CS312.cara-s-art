@@ -127,6 +127,17 @@ function artworkHasImage($artwork) {
     return (key_exists("IMAGE", $artwork) && $artwork["IMAGE"] != NULL && $artwork["IMAGE"] != "");
 }
 
+function artworkHasSource($artwork) {
+    return (key_exists("IMAGE_SOURCE", $artwork) && $artwork["IMAGE_SOURCE"] != NULL && $artwork["IMAGE_SOURCE"] != "");
+}
+
+function getArtworkSource($artwork) {
+    if (filter_var($artwork["IMAGE_SOURCE"], FILTER_VALIDATE_URL)) {
+        return "<a href='" . $artwork["IMAGE_SOURCE"] . "' target='_blank'>" . $artwork["IMAGE_SOURCE"] . "</a>";
+    }
+    return $artwork["IMAGE_SOURCE"];
+}
+
 function validateImage($IMAGE) {
     switch ($IMAGE['error']) {
         case UPLOAD_ERR_OK:

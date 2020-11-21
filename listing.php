@@ -32,7 +32,7 @@
             <table class="table" id="listings">
                 <thead>
                     <tr>
-                        <th></th>
+                        <th>Image</th>
                         <th>Name</th>
                         <th>Price</th>
                         <th>Width (mm)</th>
