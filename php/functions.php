@@ -64,7 +64,16 @@ function formatAddress($artworkOrder) {
 }
 
 function validLength($string, $min, $max) {
-    return ($min <= strlen($string) || strlen($string) > $max);
+    if ($min != null && (strlen($string) < $min)) {
+        return false;
+    }
+
+    if ($max != null && (strlen($string) > $max)) {
+        return false;
+    }
+
+    return true;
+//    return ($min <= strlen($string) || strlen($string) > $max);
 }
 
 function addFormError($field, $error) {
@@ -116,6 +125,27 @@ function validateFormFields($fields) {
 
 function artworkHasImage($artwork) {
     return (key_exists("IMAGE", $artwork) && $artwork["IMAGE"] != NULL && $artwork["IMAGE"] != "");
+}
+
+function validateImage($IMAGE) {
+    switch ($IMAGE['error']) {
+        case UPLOAD_ERR_OK:
+            break;
+        case UPLOAD_ERR_NO_FILE:
+            addFormError("IMAGE", "No Image Received");
+            break;
+        case UPLOAD_ERR_FORM_SIZE:
+        case UPLOAD_ERR_INI_SIZE:
+            addFormError("IMAGE", "Image too large.");
+            break;
+        default:
+            addFormError("IMAGE", "Unspecified Image Upload error");
+            break;
+    }
+
+    if (!formFieldIsError("IMAGE") && $IMAGE['size'] > MAX_IMAGE_SIZE) {
+        addFormError("IMAGE", "Image too large. Got " . $IMAGE['size'] . "; Expected <= " . MAX_IMAGE_SIZE);
+    }
 }
 
 function processImage($IMAGE) {

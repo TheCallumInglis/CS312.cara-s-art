@@ -11,3 +11,5 @@ define("SITE_TITLE", "Cara's Artwork");
 define("CSS_VERSION", "1.0");
 
 define("ADMIN_PASSWORD", "letMEin2020");
+
+define("MAX_IMAGE_SIZE", 4294967295); // Bytes
