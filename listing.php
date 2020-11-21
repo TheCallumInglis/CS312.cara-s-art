@@ -32,6 +32,7 @@
             <table class="table" id="listings">
                 <thead>
                     <tr>
+                        <th>Image</th>
                         <th>Name</th>
                         <th>Price</th>
                         <th>Width (mm)</th>
@@ -44,6 +45,13 @@
                     foreach (getArtwork() as $artwork) {
                         ?>
                         <tr>
+                            <td class="center">
+                                <?php if (artworkHasImage($artwork)) { ?>
+                                    <img class="img-fluid" src="apps/get-image.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>" alt="<?php echo $artwork["NAME"]; ?>">
+                                <?php } else { ?>
+                                    <img class="img-fluid" src="https://via.placeholder.com/150x150.png?text=Image+Not+Found" alt="Image could not be found">
+                                <?php } ?>
+                            </td>
                             <td class="center"><?php echo $artwork["NAME"]; ?></td>
                             <td class="center"><?php echo formatCurrency($artwork["PRICE"]); ?></td>
                             <td class="center"><?php echo $artwork["WIDTH"]; ?></td>

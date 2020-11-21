@@ -29,7 +29,23 @@ if ($artwork == null) {
 <div class="container">
     <div class="py-5 text-center">
         <h2>Art Listings</h2>
-        <p>View & Order our current listings</p>
+        <p>Order</p>
+    </div>
+
+    <!-- Artwork Image -->
+    <div class="row mb-3">
+        <div class="col-12 themed-grid-col center">
+            <figure class="figure">
+            <?php if (artworkHasImage($artwork)) { ?>
+                <img class="img-fluid img-60v mb-3" src="apps/get-image.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>" alt="<?php echo $artwork["NAME"]; ?>">
+            <?php } else { ?>
+                <img class="img-fluid img-60v mb-3" src="https://via.placeholder.com/1920x1080.png?text=Image+Not+Found" alt="Image could not be found">
+            <?php } ?>
+            <?php if (artworkHasSource($artwork)) { ?>
+                <figcaption class="figure-caption">Image Source: <?php echo getArtworkSource($artwork); ?></figcaption>
+            <?php } ?>
+            </figure>
+        </div>
     </div>
 
     <hr class="mb-4">

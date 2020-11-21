@@ -64,7 +64,16 @@ function formatAddress($artworkOrder) {
 }
 
 function validLength($string, $min, $max) {
-    return ($min <= strlen($string) || strlen($string) > $max);
+    if ($min != null && (strlen($string) < $min)) {
+        return false;
+    }
+
+    if ($max != null && (strlen($string) > $max)) {
+        return false;
+    }
+
+    return true;
+//    return ($min <= strlen($string) || strlen($string) > $max);
 }
 
 function addFormError($field, $error) {
@@ -99,27 +108,6 @@ function validateEmail($email) {
     return (filter_var($email, FILTER_VALIDATE_EMAIL));
 }
 
-function isLoggedIn() {
-    $return["LOGGED_IN"] = false;
-    $return["MESSAGE"]  = "You must login to continue.";
-    $return["ALERT"] = "alert-info";
-
-    $PASSWORD = "letMEin2020";
-
-    if (!isset($_POST["password"])) {
-        return $return;
-
-    } else if (strcmp($_POST["password"], $PASSWORD) === 0) {
-        $return["LOGGED_IN"] = true;
-
-    } else {
-        $return["MESSAGE"]  = "Incorrect Password";
-        $return["ALERT"] = "alert-danger";
-    }
-
-    return $return;
-}
-
 function validateFormFields($fields) {
     foreach ($fields as $field) {
         // Required
@@ -133,4 +121,53 @@ function validateFormFields($fields) {
                 "; Expected >= " . $field["MIN"] . " and <= " . $field["MAX"]);
         }
     }
+}
+
+function artworkHasImage($artwork) {
+    return (key_exists("IMAGE", $artwork) && $artwork["IMAGE"] != NULL && $artwork["IMAGE"] != "");
+}
+
+function artworkHasSource($artwork) {
+    return (key_exists("IMAGE_SOURCE", $artwork) && $artwork["IMAGE_SOURCE"] != NULL && $artwork["IMAGE_SOURCE"] != "");
+}
+
+function getArtworkSource($artwork) {
+    if (filter_var($artwork["IMAGE_SOURCE"], FILTER_VALIDATE_URL)) {
+        return "<a href='" . $artwork["IMAGE_SOURCE"] . "' target='_blank'>" . $artwork["IMAGE_SOURCE"] . "</a>";
+    }
+    return $artwork["IMAGE_SOURCE"];
+}
+
+function validateImage($IMAGE) {
+    switch ($IMAGE['error']) {
+        case UPLOAD_ERR_OK:
+            break;
+        case UPLOAD_ERR_NO_FILE:
+            addFormError("IMAGE", "No Image Received");
+            break;
+        case UPLOAD_ERR_FORM_SIZE:
+        case UPLOAD_ERR_INI_SIZE:
+            addFormError("IMAGE", "Image too large.");
+            break;
+        default:
+            addFormError("IMAGE", "Unspecified Image Upload error");
+            break;
+    }
+
+    if (!formFieldIsError("IMAGE") && $IMAGE['size'] > MAX_IMAGE_SIZE) {
+        addFormError("IMAGE", "Image too large. Got " . $IMAGE['size'] . "; Expected <= " . MAX_IMAGE_SIZE);
+    }
+}
+
+function processImage($IMAGE) {
+    $tmpName  = $IMAGE['tmp_name'];
+
+    $fp = fopen($tmpName, 'r');
+    $content = fread($fp, filesize($tmpName));
+    fclose($fp);
+
+    return [
+        'mime' => getimageSize($tmpName)['mime'],
+        'content' => $content
+    ];
 }
