@@ -46,7 +46,7 @@ if (isset($_POST['submit'])) {
         }
 
         // Display artwork confirmation
-        include("apps/order-confirmed.php");
+        include("apps/artwork-created.php");
         exit();
     }
 }
