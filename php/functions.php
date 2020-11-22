@@ -38,6 +38,10 @@ function trimDescription($description, $maxLength) {
         $render .= " " . $splitWords[$i];
     }
 
+    if (strlen($render) < strlen($description)) {
+        $render .= "...";
+    }
+
     return $render;
 }
 
@@ -125,6 +129,18 @@ function validateFormFields($fields) {
 
 function artworkHasImage($artwork) {
     return (key_exists("IMAGE", $artwork) && $artwork["IMAGE"] != NULL && $artwork["IMAGE"] != "");
+}
+
+function getArtworkImage($artwork, $carousel = false) {
+    if (artworkHasImage($artwork)) {
+        if ($carousel) {
+            echo "<img class='d-block' src='apps/get-image.php?artwork={$artwork['ARTWORK_ID']}' alt='{$artwork['NAME']}'>";
+        } else {
+            echo "<img class='img-fluid img-60v mb-3' src='apps/get-image.php?artwork={$artwork['ARTWORK_ID']}' alt='{$artwork['NAME']}'>";
+        }
+    } else {
+        echo "<img class='img-fluid img-60v mb-3' src='https://via.placeholder.com/1920x1080.png?text=Image+Not+Found' alt='Image could not be found'>";
+    }
 }
 
 function artworkHasSource($artwork) {

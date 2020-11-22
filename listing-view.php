@@ -19,6 +19,7 @@ if ($artwork == null) {
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo SITE_TITLE; ?></title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
@@ -36,11 +37,7 @@ if ($artwork == null) {
     <div class="row mb-3">
         <div class="col-12 themed-grid-col center">
             <figure class="figure">
-            <?php if (artworkHasImage($artwork)) { ?>
-                <img class="img-fluid img-60v mb-3" src="apps/get-image.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>" alt="<?php echo $artwork["NAME"]; ?>">
-            <?php } else { ?>
-                <img class="img-fluid img-60v mb-3" src="https://via.placeholder.com/1920x1080.png?text=Image+Not+Found" alt="Image could not be found">
-            <?php } ?>
+            <?php getArtworkImage($artwork); ?>
             <?php if (artworkHasSource($artwork)) { ?>
                 <figcaption class="figure-caption">Image Source: <?php echo getArtworkSource($artwork); ?></figcaption>
             <?php } ?>

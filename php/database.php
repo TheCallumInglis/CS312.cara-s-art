@@ -175,6 +175,55 @@ function getArtworkOrders() {
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
+/* Return array of most popular pieces of art, based on number of orders */
+function getMostPopularArtwork() {
+    $conn = getDBConn();
+    $select = "SELECT ORDERS.ARTWORK_ID, COUNT(ORDERS.ARTWORK_ID) AS NUM_SALES
+                FROM CS312_2_ORDER AS ORDERS
+                GROUP BY ORDERS.ARTWORK_ID ORDER BY NUM_SALES DESC
+                LIMIT 4";
+    $result = $conn->query($select)->fetch_all(MYSQLI_ASSOC);;
+    $conn->close();
+
+    // @TODO Highlight popular images
+    // Ensure we always have at least 4 images (if <4 images in DB choose that number)
+    $MIN_IMAGES = min(4, sizeof(getArtwork()));
+
+    while (sizeof($result) < $MIN_IMAGES) {
+        $exists = false;
+        $random = getRandomArtwork();
+
+        // Ensure we are not including the same artwork twice
+        foreach ($result as $a) {
+            if ($a["ARTWORK_ID"] == $random["ARTWORK_ID"]) {
+                $exists = true;
+                break;
+            }
+        }
+
+        if (!$exists) {
+            array_push($result, $random);
+        }
+    }
+
+    return $result;
+}
+
+/* From all of our artwork, return one at random */
+function getRandomArtwork() {
+    $artwork = getArtwork();
+
+    while (true) {
+        $randInt = rand(1,sizeof($artwork)) - 1;
+
+        if (isset($artwork[$randInt])) {
+            return $artwork[$randInt];
+        }
+    }
+
+    return [];
+}
+
 function createArtwork($name, $date_completed, $width, $height, $price, $description, $image_type, $image, $image_source) {
     $conn = getDBConn();
 
