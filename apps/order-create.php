@@ -37,12 +37,11 @@ if (isset($_POST['submit'])) {
             $alert["STYLE"] = "alert-danger";
 
         } else {
+            $_POST = array();
+            // @TODO Email order confirmation
+
             $alert["MESSAGE"] = "Thank you for your order! Your order number is: {$orderID}";
             $alert["STYLE"] = "alert-success";
         }
-
-        // Display order confirmation
-        include("apps/order-confirmed.php");
-        exit();
     }
 }

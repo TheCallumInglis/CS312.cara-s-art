@@ -1,5 +1,6 @@
 <div id="carouselPopular" class="carousel slide" data-ride="carousel">
     <!-- Display up to the top artworks based on number of orders -->
+<!--    @TODO Popular tags -->
     <div class="carousel-inner">
         <?php
             $mostPopularArtwork = getMostPopularArtwork();
@@ -9,8 +10,9 @@
             foreach ($mostPopularArtwork as $mostPopular) {
                 $artwork = getArtworkByID($mostPopular["ARTWORK_ID"]);
         ?>
-                <div class="carousel-item <?php echo $carouselActive; ?>">
+                <div class="carousel-item <?php echo $carouselActive; ?> popular-ribbon-box">
                     <?php getArtworkImage($artwork, true); ?>
+                    <?php if (isset($mostPopular["POPULAR"])) { ?> <div class="popular-ribbon no-spacing"><span>Popular</span></div> <?php } ?>
                     <div class="carousel-caption">
                         <h1><?php echo $artwork["NAME"]; ?></h1>
                         <p><?php echo trimDescription($artwork["DESCRIPTION"], 150); ?></p>

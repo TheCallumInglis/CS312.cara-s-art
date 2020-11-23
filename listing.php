@@ -11,38 +11,40 @@
     <title><?php echo SITE_TITLE; ?></title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.22/css/dataTables.bootstrap4.min.css">
     <link rel="stylesheet" href="css/style.css?v=<?php echo CSS_VERSION; ?>">
 </head>
 
 <body>
 <?php include("header.php"); ?>
-<div class="container">
-    <div class="py-5 text-center">
-        <h2>Art Listings</h2>
-        <p>View & Order our current listings</p>
-    </div>
+<main role="main">
+    <section class="jumbotron text-center page-header view-gallery">
+        <div class="container">
+            <h1>Gallery</h1>
+            <p class="lead">Take a virtual tour of my gallery, order what you like!</p>
+        </div>
+    </section>
 
-    <div class="row">
-        <div class="col-md-12 order-md-1">
-            <?php if (isset($_GET['error'])) { ?>
-                <div class="alert alert-danger" role="alert">
-                    Error: Could Not Find Listing (err-<?php echo $_GET['error'];?>)
-                </div>
-            <?php } ?>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 order-md-1">
+                <?php if (isset($_GET['error'])) { ?>
+                    <div class="alert alert-danger" role="alert">
+                        Error: Could Not Find Listing (err-<?php echo $_GET['error'];?>)
+                    </div>
+                <?php } ?>
 
-            <table class="table" id="listings">
-                <thead>
+<!--                @TODO Popular tags -->
+                <table class="table table-striped table-bordered order-column" id="listings" style="width:100%">
+                    <thead>
                     <tr>
                         <th>Image</th>
                         <th>Name</th>
-                        <th>Price</th>
-                        <th>Width (mm)</th>
-                        <th>Height (mm)</th>
-                        <th>Details</th>
+                        <th>Order</th>
                     </tr>
-                </thead>
-                <tbody>
-                <?php
+                    </thead>
+                    <tbody>
+                    <?php
                     foreach (getArtwork() as $artwork) {
                         ?>
                         <tr>
@@ -54,23 +56,18 @@
                                 <?php } ?>
                             </td>
                             <td class="center"><?php echo $artwork["NAME"]; ?></td>
-                            <td class="center"><?php echo formatCurrency($artwork["PRICE"]); ?></td>
-                            <td class="center"><?php echo $artwork["WIDTH"]; ?></td>
-                            <td class="center"><?php echo $artwork["HEIGHT"]; ?></td>
-                            <td class="center"><a href="listing-view.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>"><button class="btn btn-outline-info">More</button></a></td>
+                            <td class="center"><a href="listing-view.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>"><button class="btn btn-outline-info">Order</button></a></td>
                         </tr>
                         <?php
                     }
-                ?>
-                </tbody>
-            </table>
+                    ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-
-    <footer>
-        <p><a href="index.php">Home Page</a></p>
-    </footer>
-</div>
+</main>
+<?php include("footer.php"); ?>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
@@ -83,7 +80,10 @@
         $('#listings').DataTable({
             "pageLength": 12,
             "lengthMenu": [[10, 12, 25, 50, -1], [10, 12, 25, 50, "All"]],
-            "bFilter": false
+            // "bFilter": false,
+            "columnDefs": [
+                { "width": "50%", "targets": 0 }
+            ]
         });
     });
 </script>

@@ -160,10 +160,20 @@ function createArtworkOrder($artwork_id, $f_name, $s_name, $phone_number, $email
 }
 
 /* Return an associative array of all artwork orders in the DB, ordered by ID */
-function getArtworkOrders() {
+function getArtworkOrders($minimal = false) {
     $conn = getDBConn();
 
-    $query = $conn->prepare("SELECT * FROM `CS312_2_ORDER` JOIN `CS312_2_ARTWORK` ON CS312_2_ORDER.ARTWORK_ID = CS312_2_ARTWORK.ARTWORK_ID");
+    if ($minimal) {
+        $sql = "
+            SELECT ORDERS.*, ARTWORK.ARTWORK_ID, ARTWORK.NAME, ARTWORK.DATE_COMPLETION, ARTWORK.WIDTH, ARTWORK.HEIGHT, ARTWORK.PRICE, ARTWORK.DESCRIPTION,
+                   CONCAT(ORDERS.F_NAME, ' ', ORDERS.S_NAME) AS CUSTOMER_NAME,
+                   CONCAT(ORDERS.ADDRESS_1, '<br>', ORDERS.ADDRESS_2, '<br>', ORDERS.ADDRESS_CITY, '<br>', ORDERS.ADDRESS_COUNTRY, '<br>', ORDERS.ADDRESS_POSTCODE) AS ADDRESS
+            FROM `CS312_2_ORDER` AS ORDERS JOIN `CS312_2_ARTWORK` AS ARTWORK ON ORDERS.ARTWORK_ID = ARTWORK.ARTWORK_ID";
+    } else {
+        $sql = "SELECT * FROM `CS312_2_ORDER` JOIN `CS312_2_ARTWORK` ON CS312_2_ORDER.ARTWORK_ID = CS312_2_ARTWORK.ARTWORK_ID";
+    }
+
+    $query = $conn->prepare($sql);
 
     // Query failed
     if (!$query->execute()) { $conn->close(); return []; }
@@ -186,6 +196,10 @@ function getMostPopularArtwork() {
     $conn->close();
 
     // @TODO Highlight popular images
+    for ($i=0; $i < sizeof($result); $i++) {
+       $result[$i]["POPULAR"] = true;
+    }
+
     // Ensure we always have at least 4 images (if <4 images in DB choose that number)
     $MIN_IMAGES = min(4, sizeof(getArtwork()));
 

@@ -136,10 +136,10 @@ function getArtworkImage($artwork, $carousel = false) {
         if ($carousel) {
             echo "<img class='d-block' src='apps/get-image.php?artwork={$artwork['ARTWORK_ID']}' alt='{$artwork['NAME']}'>";
         } else {
-            echo "<img class='img-fluid img-60v mb-3' src='apps/get-image.php?artwork={$artwork['ARTWORK_ID']}' alt='{$artwork['NAME']}'>";
+            echo "<img class='img-fluid gallery' src='apps/get-image.php?artwork={$artwork['ARTWORK_ID']}' alt='{$artwork['NAME']}'>";
         }
     } else {
-        echo "<img class='img-fluid img-60v mb-3' src='https://via.placeholder.com/1920x1080.png?text=Image+Not+Found' alt='Image could not be found'>";
+        echo "<img class='img-fluid gallery' src='https://via.placeholder.com/1920x1080.png?text=Image+Not+Found' alt='Image could not be found'>";
     }
 }
 
