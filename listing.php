@@ -80,7 +80,7 @@
                     },
                     "width": "40%",
                 },
-                { "className": "center align-middle h2", "data": "NAME", "width": "40%", "vertical-align": "top" },
+                { "className": "center align-middle h2 text-break", "data": "NAME", "width": "40%", "vertical-align": "top" },
                 {
                     "className": "center align-middle",
                     "data" : 'ARTWORK_ID',

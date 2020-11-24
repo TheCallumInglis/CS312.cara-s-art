@@ -66,18 +66,17 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
                     <th></th>
                     <th>Order No.</th>
                     <th>Customer</th>
-                    <th>Artwork ID</th>
-                    <th>Artwork Name</th>
+                    <th>Artwork</th>
                     <th>Price</th>
                 </tr>
             </thead>
             <tbody>
             <?php
             if (count(getArtworkOrders(true)) == 0) { ?>
-                <tr><td colspan="6">No Orders Found</td></tr>
+                <tr><td colspan="5">No Orders Found</td></tr>
 
             <?php } else { ?>
-                <tr><td colspan="6">Loading Orders</td></tr>
+                <tr><td colspan="5">Loading Orders</td></tr>
             <?php } ?>
             </tbody>
         </table>
@@ -86,13 +85,14 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
 
         <div class="py-5 text-center">
             <h2>Test & Protect</h2>
+            <p>Visit History</p>
         </div>
 
         <table class="table" id="testandprotect-table" style="width: 100%">
             <thead>
             <tr>
                 <th></th>
-                <th>Record ID.</th>
+                <th>ID</th>
                 <th>Customer</th>
                 <th>Visit Date</th>
                 <th>Visit Time</th>
@@ -207,10 +207,12 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
                     "data": "CUSTOMER_NAME",
                     "width" : "20%"
                 },
-                { "className": "center", "data": "ARTWORK_ID" },
                 {
-                    "className": "center",
+                    "className": "center text-break",
                     "data": "NAME",
+                    "render": function (data, type, row) {
+                        return `<a href="listing-view.php?artwork=${row.ARTWORK_ID}" target=_blank>${row.NAME}</a>`;
+                    },
                     "width" : "20%",
                 },
                 { "className": "center", "data": "PRICE" },
@@ -252,7 +254,7 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
                 },
                 { "className": "center expand", "data": "PROTECT_ID"},
                 {
-                    "className": "center",
+                    "className": "center text-break",
                     "data": "CUSTOMER_NAME",
                     "width" : "50%"
                 },
