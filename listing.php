@@ -35,7 +35,7 @@
                 <?php } ?>
 
 <!--                @TODO Popular tags -->
-                <table class="table table-striped table-bordered order-column" id="listings" style="width:100%">
+                <table class="table table-bordered order-column" id="listings" style="width:100%">
                     <thead>
                     <tr>
                         <th>Image</th>
@@ -44,23 +44,11 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <?php
-//                    foreach (getArtwork() as $artwork) {
-//                        ?>
-<!--                        <tr>-->
-<!--                            <td class="center">-->
-<!--                                --><?php //if (artworkHasImage($artwork)) { ?>
-<!--                                    <img class="img-fluid" src="apps/get-image.php?artwork=--><?php //echo $artwork['ARTWORK_ID']; ?><!--" alt="--><?php //echo $artwork["NAME"]; ?><!--">-->
-<!--                                --><?php //} else { ?>
-<!--                                    <img class="img-fluid" src="https://via.placeholder.com/150x150.png?text=Image+Not+Found" alt="Image could not be found">-->
-<!--                                --><?php //} ?>
-<!--                            </td>-->
-<!--                            <td class="center">--><?php //echo $artwork["NAME"]; ?><!--</td>-->
-<!--                            <td class="center"><a href="listing-view.php?artwork=--><?php //echo $artwork['ARTWORK_ID']; ?><!--" class="btn btn-outline-info">View More</a></td>-->
-<!--                        </tr>-->
-<!--                        --><?php
-//                    }
-                    ?>
+                    <?php if (count(getArtwork(true)) == 0) { ?>
+                        <tr><td colspan="3">No Artwork Found</td></tr>
+                    <?php } else { ?>
+                        <tr><td colspan="3">Loading Artwork</td></tr>
+                    <?php } ?>
                     </tbody>
                 </table>
             </div>
@@ -84,16 +72,20 @@
                     "className": "center",
                     "data": "ARTWORK_ID",
                     "render": function (data, type, row) {
-                        return '<img class="img-fluid" src="apps/get-image.php?artwork=' + data + '" alt="' + row.NAME + '">';
+                        var popular = "";
+                        if (row.POPULAR) {
+                            popular = '<div class="popular-ribbon popular-ribbon-listing"><span>Popular</span></div>';
+                        }
+                        return `<figure class="figure frame popular-ribbon-box"><img class="img-fluid" src="apps/get-image.php?artwork=${data}" alt="${row.NAME}">${popular}</figure>`;
                     },
                     "width": "40%",
                 },
-                { "className": "center align-middle", "data": "NAME", "width": "40%", "vertical-align": "top" },
+                { "className": "center align-middle h2", "data": "NAME", "width": "40%", "vertical-align": "top" },
                 {
                     "className": "center align-middle",
                     "data" : 'ARTWORK_ID',
-                    "render": function (data, type, row) {
-                        return '<a href="listing-view.php?artwork=' + data + '" class="btn btn-outline-info">View More</a>';
+                    "render": function (data) {
+                        return `<a href="listing-view.php?artwork=${data}" class="btn btn-outline-info">View More</a>`;
                     },
                 },
             ],

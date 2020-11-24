@@ -42,8 +42,9 @@ if ($artwork == null) {
             <div class="col-12 themed-grid-col center">
                 <figure class="figure frame popular-ribbon-box">
                     <?php getArtworkImage($artwork); ?>
-<!--                    @TODO Only if actually popular! -->
+                    <?php if (isArtworkPopular($artwork)) { ?>
                     <div class="popular-ribbon"><span>Popular</span></div>
+                    <?php } ?>
                 </figure>
                 <?php if (artworkHasSource($artwork)) { ?>
                 <div class="figure-caption">Image Source: <?php echo getArtworkSource($artwork); ?></div>

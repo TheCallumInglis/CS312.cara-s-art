@@ -111,7 +111,7 @@ function populateTable() {
 }
 
 /* Return an associative array of all artwork in the DB, ordered by Name */
-function getArtwork($minimal = false) {
+function getArtwork($minimal = false, $highlightPopular = false) {
     $conn = getDBConn();
 
     if ($minimal) {
@@ -132,7 +132,16 @@ function getArtwork($minimal = false) {
     if ($result->num_rows == 0) { $conn->close(); return []; }
 
     $conn->close();
-    return $result->fetch_all(MYSQLI_ASSOC);
+
+    $artwork = $result->fetch_all(MYSQLI_ASSOC);
+
+    if ($highlightPopular) {
+        for ($i=0; $i < sizeof($artwork); $i++) {
+            $artwork[$i]["POPULAR"] =  (isArtworkPopular($artwork[$i]));
+        }
+    }
+
+    return $artwork;
 }
 
 function getArtworkByID($artwork_id) {
@@ -194,8 +203,13 @@ function getArtworkOrders($minimal = false) {
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
-/* Return array of most popular pieces of art, based on number of orders */
-function getMostPopularArtwork() {
+/**
+ * Return array of most popular pieces of art, based on number of orders
+ * @param $target_population boolean Do we require a minimum number of images?
+ * @param $min_images int Minimum number of images required
+ * @return array Popular Artwork
+ */
+function getMostPopularArtwork($target_population = true, $min_images = 4) {
     $conn = getDBConn();
     $select = "SELECT ORDERS.ARTWORK_ID, COUNT(ORDERS.ARTWORK_ID) AS NUM_SALES
                 FROM CS312_2_ORDER AS ORDERS
@@ -204,32 +218,48 @@ function getMostPopularArtwork() {
     $result = $conn->query($select)->fetch_all(MYSQLI_ASSOC);;
     $conn->close();
 
-    // @TODO Highlight popular images
+    // Highlight popular images
     for ($i=0; $i < sizeof($result); $i++) {
        $result[$i]["POPULAR"] = true;
     }
 
-    // Ensure we always have at least 4 images (if <4 images in DB choose that number)
-    $MIN_IMAGES = min(4, sizeof(getArtwork()));
+    if ($target_population) {
+        // Ensure we always have at least $min_images images (if < $min_images images in DB choose that number)
+        $MIN_IMAGES = min($min_images, sizeof(getArtwork()));
 
-    while (sizeof($result) < $MIN_IMAGES) {
-        $exists = false;
-        $random = getRandomArtwork();
+        while (sizeof($result) < $MIN_IMAGES) {
+            $exists = false;
+            $random = getRandomArtwork();
 
-        // Ensure we are not including the same artwork twice
-        foreach ($result as $a) {
-            if ($a["ARTWORK_ID"] == $random["ARTWORK_ID"]) {
-                $exists = true;
-                break;
+            // Ensure we are not including the same artwork twice
+            foreach ($result as $a) {
+                if ($a["ARTWORK_ID"] == $random["ARTWORK_ID"]) {
+                    $exists = true;
+                    break;
+                }
             }
-        }
 
-        if (!$exists) {
-            array_push($result, $random);
+            if (!$exists) {
+                array_push($result, $random);
+            }
         }
     }
 
     return $result;
+}
+
+function isArtworkPopular($artwork) {
+    if (isset($artwork["POPULAR"]) && $artwork["POPULAR"]) {
+        return true;
+    }
+
+    foreach(getMostPopularArtwork(0) as $popularArtwork) {
+        if ($artwork["ARTWORK_ID"] == $popularArtwork["ARTWORK_ID"]) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 /* From all of our artwork, return one at random */
