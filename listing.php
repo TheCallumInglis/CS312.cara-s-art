@@ -45,21 +45,21 @@
                     </thead>
                     <tbody>
                     <?php
-                    foreach (getArtwork() as $artwork) {
-                        ?>
-                        <tr>
-                            <td class="center">
-                                <?php if (artworkHasImage($artwork)) { ?>
-                                    <img class="img-fluid" src="apps/get-image.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>" alt="<?php echo $artwork["NAME"]; ?>">
-                                <?php } else { ?>
-                                    <img class="img-fluid" src="https://via.placeholder.com/150x150.png?text=Image+Not+Found" alt="Image could not be found">
-                                <?php } ?>
-                            </td>
-                            <td class="center"><?php echo $artwork["NAME"]; ?></td>
-                            <td class="center"><a href="listing-view.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>" class="btn btn-outline-info">View More</a></td>
-                        </tr>
-                        <?php
-                    }
+//                    foreach (getArtwork() as $artwork) {
+//                        ?>
+<!--                        <tr>-->
+<!--                            <td class="center">-->
+<!--                                --><?php //if (artworkHasImage($artwork)) { ?>
+<!--                                    <img class="img-fluid" src="apps/get-image.php?artwork=--><?php //echo $artwork['ARTWORK_ID']; ?><!--" alt="--><?php //echo $artwork["NAME"]; ?><!--">-->
+<!--                                --><?php //} else { ?>
+<!--                                    <img class="img-fluid" src="https://via.placeholder.com/150x150.png?text=Image+Not+Found" alt="Image could not be found">-->
+<!--                                --><?php //} ?>
+<!--                            </td>-->
+<!--                            <td class="center">--><?php //echo $artwork["NAME"]; ?><!--</td>-->
+<!--                            <td class="center"><a href="listing-view.php?artwork=--><?php //echo $artwork['ARTWORK_ID']; ?><!--" class="btn btn-outline-info">View More</a></td>-->
+<!--                        </tr>-->
+<!--                        --><?php
+//                    }
                     ?>
                     </tbody>
                 </table>
@@ -70,7 +70,7 @@
 <?php include("footer.php"); ?>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx" crossorigin="anonymous"></script>
 <script src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.10.22/js/dataTables.bootstrap4.min.js"></script>
@@ -78,12 +78,27 @@
 <script>
     $(document).ready(function() {
         $('#listings').DataTable({
+            ajax: "apps/get-artwork.php",
+            columns: [
+                {
+                    "className": "center",
+                    "data": "ARTWORK_ID",
+                    "render": function (data, type, row) {
+                        return '<img class="img-fluid" src="apps/get-image.php?artwork=' + data + '" alt="' + row.NAME + '">';
+                    },
+                    "width": "40%",
+                },
+                { "className": "center align-middle", "data": "NAME", "width": "40%", "vertical-align": "top" },
+                {
+                    "className": "center align-middle",
+                    "data" : 'ARTWORK_ID',
+                    "render": function (data, type, row) {
+                        return '<a href="listing-view.php?artwork=' + data + '" class="btn btn-outline-info">View More</a>';
+                    },
+                },
+            ],
             "pageLength": 12,
-            "lengthMenu": [[10, 12, 25, 50, -1], [10, 12, 25, 50, "All"]],
-            // "bFilter": false,
-            "columnDefs": [
-                { "width": "50%", "targets": 0 }
-            ]
+            "lengthMenu": [[10, 12, 25, 50, -1], [10, 12, 25, 50, "All"]]
         });
     });
 </script>

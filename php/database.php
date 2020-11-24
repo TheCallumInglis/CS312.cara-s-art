@@ -111,10 +111,19 @@ function populateTable() {
 }
 
 /* Return an associative array of all artwork in the DB, ordered by Name */
-function getArtwork() {
+function getArtwork($minimal = false) {
     $conn = getDBConn();
 
-    $query = $conn->prepare("SELECT * FROM `CS312_2_ARTWORK` ORDER BY NAME");
+    if ($minimal) {
+        $sql = "
+            SELECT ARTWORK_ID, NAME, DATE_COMPLETION, WIDTH, HEIGHT, PRICE, DESCRIPTION
+            FROM `CS312_2_ARTWORK` ORDER BY NAME";
+
+    } else {
+        $sql = "SELECT * FROM `CS312_2_ARTWORK` ORDER BY NAME";
+    }
+
+    $query = $conn->prepare($sql);
 
     // Query failed
     if (!$query->execute()) { $conn->close(); return []; }
