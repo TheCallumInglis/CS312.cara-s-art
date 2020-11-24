@@ -40,7 +40,7 @@
                     <tr>
                         <th>Image</th>
                         <th>Name</th>
-                        <th>Order</th>
+                        <th>View More</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -56,7 +56,7 @@
                                 <?php } ?>
                             </td>
                             <td class="center"><?php echo $artwork["NAME"]; ?></td>
-                            <td class="center"><a href="listing-view.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>"><button class="btn btn-outline-info">Order</button></a></td>
+                            <td class="center"><a href="listing-view.php?artwork=<?php echo $artwork['ARTWORK_ID']; ?>" class="btn btn-outline-info">View More</a></td>
                         </tr>
                         <?php
                     }
