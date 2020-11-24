@@ -73,9 +73,7 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
             </thead>
             <tbody>
             <?php
-            $artworkOrders = getArtworkOrders();
-
-            if (count($artworkOrders) == 0) { ?>
+            if (count(getArtworkOrders(true)) == 0) { ?>
                 <tr><td colspan="6">No Orders Found</td></tr>
 
             <?php } else { ?>
@@ -86,45 +84,28 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
 
         <hr>
 
-<!--            @TODO Format Test & Protect -->
         <div class="py-5 text-center">
             <h2>Test & Protect</h2>
         </div>
-        <table>
-            <thead class="center">
-                <tr>
-                    <th>Record ID</th>
-                    <th>Created</th>
-                    <th>First Name</th>
-                    <th>Last Name</th>
-                    <th>Phone No.</th>
-                    <th>Address</th>
-                    <th>Visit Date & Time</th>
-                </tr>
+
+        <table class="table" id="testandprotect-table" style="width: 100%">
+            <thead>
+            <tr>
+                <th></th>
+                <th>Record ID.</th>
+                <th>Customer</th>
+                <th>Visit Date</th>
+                <th>Visit Time</th>
+            </tr>
             </thead>
             <tbody>
             <?php
-            $contacts = getTrackAndTrace();
+            if (count(getTrackAndTrace(true)) == 0) { ?>
+                <tr><td colspan="5">No Contacts Found</td></tr>
 
-            if (count($contacts) == 0) { ?>
-                <tr><td colspan="6">No Contacts Found</td></tr>
-
-            <?php } else {
-                foreach ($contacts as $contact) {
-                    ?>
-                    <tr>
-                        <td class="center"><?php echo $contact["PROTECT_ID"]; ?></td>
-                        <td class="center"><?php echo $contact["CREATED"]; ?></td>
-                        <td class="center"><?php echo $contact["F_NAME"]; ?></td>
-                        <td class="center"><?php echo $contact["S_NAME"]; ?></td>
-                        <td class="center"><?php echo $contact["PHONE_NUMBER"]; ?></td>
-                        <td class="center"><?php echo formatAddress($contact); ?></td>
-                        <td class="center"><?php echo formatDate($contact["VISIT_DATE"]) . " " . formatTime($contact["VISIT_TIME"]); ?></td>
-                    </tr>
-                    <?php
-                }
-            }
-            ?>
+            <?php } else { ?>
+                <tr><td colspan="5">Loading Track & Trace Info</td></tr>
+            <?php } ?>
             </tbody>
         </table>
         <?php } ?>
@@ -140,7 +121,7 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
 
 <script>
     // Source: https://datatables.net/examples/api/row_details.html
-    function format ( d ) {
+    function formatArtworkOrders ( d ) {
         return '' +
             '<div class="row pb-3">\n' +
             '    <div class="col-md-7">\n' +
@@ -149,6 +130,7 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
             '        <p class="mb-0"><b>Description:</b> '+d.DESCRIPTION+'</p>\n' +
             '    </div>\n' +
             '    <div class="col-md-5 border-left">\n' +
+            '        <h3>&nbsp;</h3>\n' +
             '        <p class="mb-0"><b>Artwork ID: </b>'+d.ARTWORK_ID+'</p>\n' +
             '        <p class="mb-0"><b>Completed: </b>'+d.DATE_COMPLETION+'</p>\n' + // @TODO FORMAT
             '        <p class="mb-0"><b>Dimensions: </b>'+d.WIDTH+'mm x '+d.HEIGHT+'mm</p>\n' +
@@ -162,6 +144,8 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
             '        <p>'+d.ADDRESS+'</p>\n' +
             '    </div>\n' +
             '    <div class="col-md-5 border-left">\n' +
+            '        <h3>&nbsp;</h3>\n' +
+            '        <p class="mb-0"><b>Customer Name:</b> '+d.CUSTOMER_NAME+'</p>\n' +
             '        <p class="mb-0"><b>Phone No.: </b><a href="tel:+44'+d.PHONE_NUMBER+'">+44'+d.PHONE_NUMBER+'</a></p>\n' +
             '        <p class="mb-0"><b>Email: </b><a href="mailto:'+d.EMAIL+'">'+d.EMAIL+'</a></p>\n' +
             '    </div>\n' +
@@ -177,7 +161,34 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
             '</div>';
     }
 
+    function formatTestandprotect ( d ) {
+        return '' +
+            '<div class="row pb-3">\n' +
+            '    <div class="col-md-7">\n' +
+            '        <h3>Test &amp; Protect Detail</h3>\n' +
+            '        <p class="mb-0"><b>Booking Created:</b> '+d.CREATED+'</p>\n' +
+            '        <p class="mb-0"><b>Visit Date:</b> '+d.VISIT_DATE+'</p>\n' +
+            '        <p class="mb-0"><b>Visit Time:</b> '+d.VISIT_TIME+'</p>\n' +
+            '    </div>\n' +
+            '</div>'+
+
+            '<div class="row mt-3">\n' +
+            '    <div class="col-md-7">\n' +
+            '        <h3>Customer Detail</h3>\n' +
+            '        <p>'+d.ADDRESS+'</p>\n' +
+            '    </div>\n' +
+            '    <div class="col-md-5 border-left">\n' +
+            '        <h3>&nbsp;</h3>\n' +
+            '        <p class="mb-0"><b>Customer Name:</b> '+d.CUSTOMER_NAME+'</p>\n' +
+            '        <p class="mb-0"><b>Phone No.: </b><a href="tel:+44'+d.PHONE_NUMBER+'">+44'+d.PHONE_NUMBER+'</a></p>\n' +
+            '    </div>\n' +
+            '</div>';
+    }
+
     $(document).ready(function() {
+        // @TODO FORMAT Dates, Times, Currencies
+
+        /* Orders Table */
         var ordersTable = $('#orders-table').DataTable( {
             responsive: {
                 details: false
@@ -191,9 +202,17 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
                     "defaultContent": ''
                 },
                 { "className": "center expand", "data": "ORDER_ID"},
-                { "className": "center", "data": "CUSTOMER_NAME" },
+                {
+                    "className": "center",
+                    "data": "CUSTOMER_NAME",
+                    "width" : "20%"
+                },
                 { "className": "center", "data": "ARTWORK_ID" },
-                { "className": "center", "data": "NAME" },
+                {
+                    "className": "center",
+                    "data": "NAME",
+                    "width" : "20%",
+                },
                 { "className": "center", "data": "PRICE" },
             ],
             order: [[1, 'asc']]
@@ -211,10 +230,54 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
             }
             else {
                 // Open this row
-                row.child( format(row.data()) ).show();
+                row.child( formatArtworkOrders(row.data()) ).show();
                 tr.addClass('shown');
             }
-        } );
+        });
+
+
+
+        /* Test & Protect Table */
+        var testandprotectTable = $('#testandprotect-table').DataTable( {
+            responsive: {
+                details: false
+            },
+            ajax: "apps/get-testandprotect.php",
+            columns: [
+                {
+                    "className": 'details-control',
+                    "orderable": false,
+                    "data": null,
+                    "defaultContent": ''
+                },
+                { "className": "center expand", "data": "PROTECT_ID"},
+                {
+                    "className": "center",
+                    "data": "CUSTOMER_NAME",
+                    "width" : "50%"
+                },
+                { "className": "center", "data": "VISIT_DATE" },
+                { "className": "center", "data": "VISIT_TIME" }
+            ],
+            order: [[3, 'desc'],[4, 'desc']]
+        });
+
+        // Add event listener for opening and closing details
+        $('#testandprotect-table tbody').on('click', 'td.details-control,td.expand', function () {
+            var tr = $(this).closest('tr');
+            var row = testandprotectTable.row( tr );
+
+            if ( row.child.isShown() ) {
+                // This row is already open - close it
+                row.child.hide();
+                tr.removeClass('shown');
+            }
+            else {
+                // Open this row
+                row.child( formatTestandprotect(row.data()) ).show();
+                tr.addClass('shown');
+            }
+        });
     });
 </script>
 

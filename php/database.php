@@ -275,10 +275,21 @@ function saveTrackAndTrace($f_name, $s_name, $phone_number, $address_1, $address
 }
 
 /* Return an associative array of all track & Trace contacts in the DB, ordered by ID */
-function getTrackAndTrace() {
+function getTrackAndTrace($minimal = false) {
     $conn = getDBConn();
 
-    $query = $conn->prepare("SELECT * FROM `CS312_2_PROTECT`");
+    if ($minimal) {
+        $sql = "SELECT 
+                    PROTECT_ID, CREATED, PHONE_NUMBER, VISIT_DATE, VISIT_TIME, 
+                    CONCAT(F_NAME, ' ', S_NAME) AS CUSTOMER_NAME,
+                    CONCAT(ADDRESS_1, '<br>', ADDRESS_2, '<br>', ADDRESS_CITY, '<br>', ADDRESS_COUNTRY, '<br>', ADDRESS_POSTCODE) AS ADDRESS
+                FROM `CS312_2_PROTECT` 
+                ORDER BY VISIT_DATE, VISIT_TIME";
+    } else {
+        $sql = "SELECT * FROM `CS312_2_PROTECT`";
+    }
+
+    $query = $conn->prepare($sql);
 
     // Query failed
     if (!$query->execute()) { $conn->close(); return []; }
