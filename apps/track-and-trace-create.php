@@ -33,7 +33,6 @@ if (isset($_POST['submit'])) {
 
         } else {
             $_POST = array();
-            // @TODO Email confirmation
 
             $alert["MESSAGE"] = "Thank you, your details have been saved with reference: {$trackAndTraceID}. Enjoy your visit!";
             $alert["STYLE"] = "alert-success";

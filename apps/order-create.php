@@ -47,9 +47,9 @@ if (isset($_POST['submit'])) {
         } else {
             // Email order confirmation
             $subject = "Cara's Art - Order Confirmation [#{$orderID}]";
-            $message = "<!doctype html><html lang='en'><head><title>{$subject}</title></head><body>Hi {$_POST['F_NAME']}, this is confirmation of your recent order. Your order ID is #{$orderID} for the art piece titled <a href='" . DOMAIN . ROOT . "listing-view.php?artwork={$ARTWORK['ARTWORK_ID']}'>{$ARTWORK['NAME']}</a>. Thank you for your custom.</body></html>";
+            $message = "<!doctype html><html lang='en'><head><title>{$subject}</title></head><body>Hi {$_POST['F_NAME']}, this is confirmation of your recent order. Your order ID is #{$orderID} for the art piece titled <a href='" . DOMAIN . ROOT . "listing-view.php?artwork={$ARTWORK['ARTWORK_ID']}'>{$ARTWORK['NAME']}</a>. Thank you for your custom.<br><br><small>Disclaimer: This is part of my CS312 Web Applications Development course at the University of Strathclyde. This email was sent automatically when you submitted the \"Order\" form. The information contained in this email does not necessarily reflect nor represent the views or beliefs I may hold. If you believe you have received this email in error, please email callum.inglis.2018@uni.strath.ac.uk</small></body></html>";
             $headers = "MIME-Version: 1.0\r\nContent-type:text/html;charset=UTF-8\r\nCC: callum.inglis.2018@uni.strath.ac.uk\r\n";
-            $emailStatus = (mail($_POST['EMAIL'], $subject, wordwrap($message,70), $headers)) ? "Email Sent" : "Failed to send email :(";
+            $emailStatus = mail($_POST['EMAIL'], $subject, wordwrap($message,70), $headers);
 
             $_POST = array();
 
