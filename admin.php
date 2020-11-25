@@ -201,7 +201,7 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
                     "data": null,
                     "defaultContent": ''
                 },
-                { "className": "center expand", "data": "ORDER_ID"},
+                { "className": "center expand", "data": "ORDER_ID", "render": function (data) {return `#${data}`;}},
                 {
                     "className": "center",
                     "data": "CUSTOMER_NAME",
@@ -215,7 +215,7 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
                     },
                     "width" : "20%",
                 },
-                { "className": "center", "data": "PRICE" },
+                { "className": "text-right", "data": "PRICE", render: $.fn.dataTable.render.number( ',', '.', 2, '£' )},
             ],
             order: [[1, 'asc']]
         });
@@ -258,8 +258,26 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
                     "data": "CUSTOMER_NAME",
                     "width" : "50%"
                 },
-                { "className": "center", "data": "VISIT_DATE" },
-                { "className": "center", "data": "VISIT_TIME" }
+                {
+                    "className": "center",
+                    "data": "VISIT_DATE",
+                    "render": function (data, type) {
+                        var dateSplit = data.split('-');
+                        return type === "display" || type === "filter" ?
+                            dateSplit[2] +'/'+ dateSplit[1] +'/'+ dateSplit[0] :
+                            data;
+                    }
+                },
+                {
+                    "className": "center",
+                    "data": "VISIT_TIME",
+                    "render": function (data, type) {
+                        var dateSplit = data.split(':');
+                        return type === "display" || type === "filter" ?
+                            dateSplit[0] +':'+ dateSplit[1] :
+                            data;
+                    }
+                }
             ],
             order: [[3, 'desc'],[4, 'desc']]
         });
