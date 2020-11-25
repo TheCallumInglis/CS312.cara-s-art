@@ -26,6 +26,14 @@ if (isset($_POST['submit'])) {
         $_POST['EMAIL'] = "";
     }
 
+    // Verify artwork exists
+    $ARTWORK = getArtworkByID($_POST['ARTWORK_ID']);
+    if (is_null($ARTWORK)) {
+        addFormError("ARTWORK_ID", "");
+        $alert["MESSAGE"] = "Failed to save create order. This apiece could not be found.";
+        $alert["STYLE"] = "alert-danger";
+    }
+
     // Validation passed, create order
     if (!areFormErrors()) {
         $orderID = createArtworkOrder($_POST["ARTWORK_ID"], $_POST["F_NAME"], $_POST["S_NAME"], $_POST["PHONE_NUMBER"], $_POST["EMAIL"],
@@ -37,11 +45,17 @@ if (isset($_POST['submit'])) {
             $alert["STYLE"] = "alert-danger";
 
         } else {
-            $_POST = array();
-            // @TODO Email order confirmation
+            // Email order confirmation
+            $subject = "Cara's Art - Order Confirmation [#{$orderID}]";
+            $message = "<!doctype html><html lang='en'><head><title>{$subject}</title></head><body>Hi {$_POST['F_NAME']}, this is confirmation of your recent order. Your order ID is #{$orderID} for the art piece titled <a href='" . DOMAIN . ROOT . "listing-view.php?artwork={$ARTWORK['ARTWORK_ID']}'>{$ARTWORK['NAME']}</a>. Thank you for your custom.</body></html>";
+            $headers = "MIME-Version: 1.0\r\nContent-type:text/html;charset=UTF-8\r\nCC: callum.inglis.2018@uni.strath.ac.uk\r\n";
+            $emailStatus = (mail($_POST['EMAIL'], $subject, wordwrap($message,70), $headers)) ? "Email Sent" : "Failed to send email :(";
 
-            $alert["MESSAGE"] = "Thank you for your order! Your order number is: {$orderID}";
+            $_POST = array();
+
             $alert["STYLE"] = "alert-success";
+            $alert["MESSAGE"] = "Thank you for your order! Your order number is: {$orderID}.";
+            $alert["MESSAGE"] .= ($emailStatus) ? " An order confirmation has been emailed for your records." : $alert["MESSAGE"] .= " Failed to send an email confirmation.";
         }
     }
 }

@@ -92,13 +92,13 @@ require_once("apps/artwork-add.php");
 
                     <div class="mb-3">
                         <label for="IMAGE">Image</label>
-                        <input type="file" class="form-control-file" name="IMAGE" id="IMAGE" placeholder="e.g. https://unsplash.com/...">
+                        <input type="file" class="form-control-file" name="IMAGE" id="IMAGE">
                         <div class="invalid-feedback"><?php getErrorStatus("IMAGE"); ?></div>
                     </div>
 
                     <div class="mb-3">
                         <label for="IMAGE_SOURCE">Image Source</label>
-                        <input type="text" class="form-control" name="IMAGE_SOURCE" id="IMAGE_SOURCE" maxlength="1000" value="<?php echo getValue("IMAGE_SOURCE"); ?>">
+                        <input type="text" class="form-control" name="IMAGE_SOURCE" id="IMAGE_SOURCE" maxlength="1000" value="<?php echo getValue("IMAGE_SOURCE"); ?>"  placeholder="e.g. https://unsplash.com/...">
                         <div class="invalid-feedback"><?php getErrorStatus("IMAGE_SOURCE"); ?></div>
                     </div>
 

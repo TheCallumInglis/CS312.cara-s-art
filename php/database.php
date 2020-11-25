@@ -340,4 +340,5 @@ function getTrackAndTrace($minimal = false) {
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
+// @TODO Remove before deployment
 initTable();

@@ -5,6 +5,7 @@ require_once("database.php");
 require_once("functions.php");
 require_once("login.php");
 
+define("DOMAIN", "https://devweb2020.cis.strath.ac.uk");
 define("ROOT", "/~prb18125/CS312/wadass2-prb18125/");
 
 define("SITE_TITLE", "Cara's Artwork");
