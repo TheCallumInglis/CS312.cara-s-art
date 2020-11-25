@@ -1,6 +1,6 @@
 <header>
     <nav class="navbar navbar-light bg-light navbar-expand-md bg-faded justify-content-center fixed-top view">
-        <a href="index.php" class="navbar-brand d-flex w-50 mr-auto"><span>Cara's Artwork</span></a>
+        <a href="<?php echo DOMAIN . ROOT; ?>" class="navbar-brand d-flex w-50 mr-auto"><span>Cara's Artwork</span></a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsingNavbar3">
             <span class="navbar-toggler-icon"></span>
         </button>
