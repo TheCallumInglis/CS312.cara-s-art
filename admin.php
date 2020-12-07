@@ -65,6 +65,7 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
                 <tr>
                     <th></th>
                     <th>Order No.</th>
+                    <th>Order Date</th>
                     <th>Customer</th>
                     <th>Artwork</th>
                     <th>Price</th>
@@ -73,10 +74,10 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
             <tbody>
             <?php
             if (count(getArtworkOrders(true)) == 0) { ?>
-                <tr><td colspan="5">No Orders Found</td></tr>
+                <tr><td colspan="6">No Orders Found</td></tr>
 
             <?php } else { ?>
-                <tr><td colspan="5">Loading Orders</td></tr>
+                <tr><td colspan="6">Loading Orders</td></tr>
             <?php } ?>
             </tbody>
         </table>

@@ -164,9 +164,11 @@ function getArtworkByID($artwork_id) {
 function createArtworkOrder($artwork_id, $f_name, $s_name, $phone_number, $email, $address_1, $address_2, $address_city, $address_country, $address_postcode) {
     $conn = getDBConn();
 
-    $insert = $conn->prepare("INSERT INTO `CS312_2_ORDER` (ARTWORK_ID, F_NAME, S_NAME, PHONE_NUMBER, EMAIL, ADDRESS_1, ADDRESS_2, ADDRESS_CITY, ADDRESS_COUNTRY, ADDRESS_POSTCODE) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $order_date = date("Y-m-d H:i:s");
 
-    $insert->bind_param("isssssssss", $artwork_id, $f_name, $s_name, $phone_number, $email, $address_1, $address_2, $address_city, $address_country, $address_postcode);
+    $insert = $conn->prepare("INSERT INTO `CS312_2_ORDER` (ARTWORK_ID, ORDER_DATE, F_NAME, S_NAME, PHONE_NUMBER, EMAIL, ADDRESS_1, ADDRESS_2, ADDRESS_CITY, ADDRESS_COUNTRY, ADDRESS_POSTCODE) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+
+    $insert->bind_param("issssssssss", $artwork_id, $order_date, $f_name, $s_name, $phone_number, $email, $address_1, $address_2, $address_city, $address_country, $address_postcode);
 
     if (!$insert->execute()) {
         $conn->close();
@@ -260,6 +262,31 @@ function isArtworkPopular($artwork) {
     }
 
     return false;
+}
+
+function getNumberOrdersForArtwork($artwork, $min_date, $max_date = null) {
+    $min_date = date("Y-m-d H:i:s", strtotime($min_date));
+    $max_date = ($max_date == null) ? date("Y-m-d H:i:s") : (date("Y-m-d H:i:s", strtotime($max_date)));
+
+    $conn = getDBConn();
+    $sql = "SELECT COUNT(ORDERS.ARTWORK_ID) AS NUM_SALES
+                FROM CS312_2_ORDER AS ORDERS
+                WHERE 
+                      ORDERS.ARTWORK_ID = ? AND
+                      ORDER_DATE >= ? AND
+                      ORDER_DATE <= ?";
+
+    $query = $conn->prepare($sql);
+    $query->bind_param("iss", $artwork["ARTWORK_ID"], $min_date, $max_date);
+
+    // Query failed
+    if (!$query->execute()) { $conn->close(); return []; }
+
+    $result = $query->get_result();
+    if ($result->num_rows == 0) { $conn->close(); return []; }
+
+    $conn->close();
+    return $result->fetch_assoc()["NUM_SALES"];
 }
 
 /* From all of our artwork, return one at random */

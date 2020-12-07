@@ -84,6 +84,11 @@ function initialiseAdminTables() {
                 }
             },
             {
+                "className": "center expand", "data": "ORDER_DATE", "render": function (data) {
+                    return new Date(data).toLocaleString();
+                }
+            },
+            {
                 "className": "center",
                 "data": "CUSTOMER_NAME",
                 "width": "20%"
@@ -98,7 +103,7 @@ function initialiseAdminTables() {
             },
             {"className": "text-right", "data": "PRICE", render: $.fn.dataTable.render.number(',', '.', 2, '£')},
         ],
-        order: [[1, 'asc']]
+        order: [[1, 'desc']]
     });
 
     // Add event listener for opening and closing details

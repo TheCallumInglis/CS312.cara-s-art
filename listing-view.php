@@ -12,6 +12,8 @@ $artwork = getArtworkByID($_GET['artwork']);
 if ($artwork == null) {
     header("Location: listing.php?error=invalid-artwork-id");
 }
+
+$numOrders = getNumberOrdersForArtwork($artwork, "-7 days");
 ?>
 
 <!doctype html>
@@ -64,6 +66,8 @@ if ($artwork == null) {
                 <p class="mb-0"><b>Completed: </b><?php echo formatDate($artwork["DATE_COMPLETION"]); ?></p>
                 <p class="mb-0"><b>Dimensions: </b><?php echo $artwork["WIDTH"] . "mm x " . $artwork["HEIGHT"] . "mm"; ?></p>
                 <p class="mb-0"><b>Price: </b><?php echo formatCurrency($artwork["PRICE"]); ?></p>
+                <hr>
+                <p class="mb-0"><?php echo ($numOrders > 0) ? "🔥" : "ℹ" ?> This artwork has been ordered <?php echo $numOrders; ?> times in the last 7 days</p>
             </div>
         </div>
 
