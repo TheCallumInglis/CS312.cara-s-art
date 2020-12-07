@@ -103,8 +103,11 @@ require_once("apps/track-and-trace-create.php");
                         </div>
                         <div class="col-md-2 mb-6 col-md-6 col-lg-3">
                             <label for="VISIT_TIME">Time of Visit</label>
-                            <input type="time" class="form-control" id="VISIT_TIME" name="VISIT_TIME" required="required" value="<?php echo getValue("VISIT_TIME"); ?>">
+                            <input type="time" class="form-control" id="VISIT_TIME" name="VISIT_TIME" required="required" value="<?php echo getValue("VISIT_TIME"); ?>" min="10:00" max="16:30">
                             <div class="invalid-feedback"><?php getErrorStatus("VISIT_TIME"); ?></div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="info">We are open from 10:00 to 17:00, 7-days/week. Last admission is 30 mins before closing.</div>
                         </div>
                     </div>
 

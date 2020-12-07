@@ -34,7 +34,6 @@
                     </div>
                 <?php } ?>
 
-<!--                @TODO Popular tags -->
                 <table class="table table-bordered order-column" id="listings" style="width:100%">
                     <thead>
                     <tr>

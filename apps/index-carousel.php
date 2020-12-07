@@ -1,6 +1,5 @@
 <div id="carouselPopular" class="carousel slide" data-ride="carousel">
     <!-- Display up to the top artworks based on number of orders -->
-<!--    @TODO Popular tags -->
     <div class="carousel-inner">
         <?php
             $mostPopularArtwork = getMostPopularArtwork();
