@@ -45,8 +45,17 @@ $loginStatus = (isset($_POST["PASSWORD"])) ? login($_POST["PASSWORD"]) : loginSt
                         <hr class="mb-4">
 
                         <div class="row">
-                            <a href="index.php" class="col-md-3"><button class="btn btn-secondary btn-block" type="button">Cancel</button></a>
-                            <button class="btn btn-primary btn-block col-md-9" type="submit" name="submit">Login</button>
+
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3 col-sm-12 mt-2">
+                                <a class="btn btn-secondary btn-block" href="index.php">Cancel</a>
+                            </div>
+                            <div class="col-md-9 col-sm-12 mt-2">
+                                <button class="btn btn-primary btn-block col-md-9" type="submit" name="submit">Login</button>
+                            </div>
                         </div>
 
                         <hr class="mb-4">
