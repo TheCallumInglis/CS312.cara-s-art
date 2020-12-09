@@ -32,12 +32,10 @@ if (isset($_POST['submit'])) {
             $alert["STYLE"] = "alert-danger";
 
         } else {
+            $_POST = array();
+
             $alert["MESSAGE"] = "Thank you, your details have been saved with reference: {$trackAndTraceID}. Enjoy your visit!";
             $alert["STYLE"] = "alert-success";
         }
-
-        // Display order confirmation
-        include("apps/track-and-trace-confirmed.php");
-        exit();
     }
 }

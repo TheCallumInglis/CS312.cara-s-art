@@ -1,13 +1,35 @@
-<div class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom shadow-sm">
-    <h5 class="my-0 mr-md-auto font-weight-normal"><a href="index.php" class="nav-link">Cara's Artwork</a></h5>
-    <nav class="my-2 my-md-0 mr-md-3">
-        <a class="p-2 text-dark" href="listing.php">Listings</a>
-        <a class="p-2 text-dark" href="track-and-trace.php">Track & Trace</a>
-        <a class="btn btn-outline-primary" href="admin.php">Admin Area</a>
+<header>
+    <nav class="navbar navbar-light bg-light navbar-expand-md bg-faded justify-content-center fixed-top view">
+        <a href="<?php echo DOMAIN . ROOT; ?>" class="navbar-brand d-flex w-50 mr-auto"><span>Cara's Artwork</span></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsingNavbar3">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-        <?php if (isLoggedIn()) { ?>
-            <a class="btn btn-outline-primary" href="admin-artwork-add.php">Add Artwork</a>
-            <a class="btn btn-outline-secondary" href="admin.php?logout">Logout</a>
-        <?php } ?>
+        <div class="navbar-collapse collapse w-100 view" id="collapsingNavbar3">
+            <ul class="navbar-nav w-100 justify-content-center">
+                <li class="nav-item border-hover">
+                    <a class="nav-link" href="index.php">Home</a>
+                </li>
+                <li class="nav-item border-hover">
+                    <a class="nav-link" href="listing.php">Gallery</a>
+                </li>
+                <li class="nav-item border-hover">
+                    <a class="nav-link" href="track-and-trace.php">Track & Trace</a>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav ml-auto w-100 justify-content-end">
+                <li class="nav-item border-hover">
+                    <a class="nav-link" href="admin.php">Admin Area</a>
+                </li>
+                <?php if (isLoggedIn()) { ?>
+                    <li class="nav-item border-hover">
+                        <a class="nav-link" href="admin-artwork-add.php">Add Artwork</a>
+                    </li>
+                    <li class="nav-item border-hover">
+                        <a class="nav-link" href="admin.php?logout">Logout</a>
+                    </li>
+                <?php } ?>
+            </ul>
+        </div>
     </nav>
-</div>
+</header>
