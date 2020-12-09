@@ -110,6 +110,17 @@ function populateTable() {
     return true;
 }
 
+/* Return the number of artpieces in the database */
+function getNumArtwork() {
+    $conn = getDBConn();
+    $sql = "SELECT COUNT(ARTWORK_ID) AS NUM_ARTWORK FROM CS312_2_ARTWORK;";
+    $query = $conn->prepare($sql);
+    $query->execute();
+    $result = $query->get_result();
+    $conn->close();
+    return $result->fetch_assoc()["NUM_ARTWORK"];
+}
+
 /* Return an associative array of all artwork in the DB, ordered by Name */
 function getArtwork($minimal = false, $highlightPopular = false) {
     $conn = getDBConn();

@@ -43,11 +43,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <?php if (count(getArtwork(true)) == 0) { ?>
-                        <tr><td colspan="3">No Artwork Found</td></tr>
-                    <?php } else { ?>
-                        <tr><td colspan="3">Loading Artwork</td></tr>
-                    <?php } ?>
+                    <tr><td colspan="3"><?php echo (count(getArtwork(true)) == 0) ? "No Artwork Found" : "Loading Artwork"; ?></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -65,7 +61,12 @@
 <script>
     $(document).ready(function() {
         $('#listings').DataTable({
-            ajax: "apps/get-artwork.php",
+            serverSide: true,
+            processing: true,
+            ajax: {
+                url: "apps/get-artwork.php",
+                type: "POST"
+            },
             columns: [
                 {
                     "className": "center",
@@ -78,17 +79,28 @@
                         return `<figure class="figure frame popular-ribbon-box"><img class="img-fluid" src="apps/get-image.php?artwork=${data}" alt="${row.NAME}">${popular}</figure>`;
                     },
                     "width": "40%",
+                    "searchable": false,
+                    "orderable": false,
                 },
-                { "className": "center align-middle h2 text-break", "data": "NAME", "width": "40%", "vertical-align": "top" },
+                {
+                    "className": "center align-middle text-break",
+                    "data": "NAME",
+                    "width": "40%",
+                    "vertical-align": "top",
+                    "orderable": true,
+                },
                 {
                     "className": "center align-middle",
                     "data" : 'ARTWORK_ID',
                     "render": function (data) {
                         return `<a href="listing-view.php?artwork=${data}" class="btn btn-outline-info">View More</a>`;
                     },
+                    "searchable": false,
+                    "orderable": false,
                 },
             ],
-            "pageLength": 12,
+            "order": [[1, 'asc']],
+            "pageLength": 10,
             "lengthMenu": [[10, 12, 25, 50, -1], [10, 12, 25, 50, "All"]]
         });
     });
