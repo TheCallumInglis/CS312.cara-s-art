@@ -100,7 +100,7 @@
                 },
             ],
             "order": [[1, 'asc']],
-            "pageLength": 10,
+            "pageLength": 12,
             "lengthMenu": [[10, 12, 25, 50, -1], [10, 12, 25, 50, "All"]]
         });
     });
